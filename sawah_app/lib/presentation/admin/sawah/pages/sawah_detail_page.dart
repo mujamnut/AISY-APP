@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'dart:math' as math;
+import 'dart:convert';
 import '../../../../core/models/simplified_sawah_model.dart';
 import '../../../../data/repositories/simplified_sawah_repository.dart';
 import '../../../../core/utils/logger.dart';
@@ -64,16 +66,44 @@ class _SawahDetailPageState extends State<SawahDetailPage>
 
   List<LatLng> _parseLocationJson(String locationJson) {
     // Parse JSON and convert to LatLng points
-    // This would need to match your database format
     final List<LatLng> points = [];
 
-    // For now, generate a default polygon around the center point
+    try {
+      // Try to parse as JSON array format: [[lat,lng],[lat,lng],...]
+      if (locationJson.startsWith('[') && locationJson.endsWith(']')) {
+        final dynamic jsonData = json.decode(locationJson);
+
+        if (jsonData is List) {
+          for (final item in jsonData) {
+            if (item is List && item.length >= 2) {
+              final lat = double.tryParse(item[0].toString());
+              final lng = double.tryParse(item[1].toString());
+
+              if (lat != null && lng != null) {
+                points.add(LatLng(lat, lng));
+              }
+            }
+          }
+        }
+      }
+
+      // If we successfully parsed points from JSON, return them
+      if (points.isNotEmpty) {
+        print('Successfully parsed ${points.length} points from locationJson');
+        return points;
+      }
+    } catch (e) {
+      Logger.error('Error parsing location JSON: $e');
+    }
+
+    // Fallback: generate a default polygon around the center point
+    print('Using fallback default polygon generation');
     final lat = _sawah.latitude ?? 3.1390;
     final lng = _sawah.longitude ?? 101.6869;
+    final area = _sawah.areaHectares ?? 1.0;
 
     // Generate a rectangular polygon based on area
-    final area = _sawah.areaHectares ?? 1.0;
-    final offset = area * 0.001; // Rough conversion to coordinates
+    final offset = (math.sqrt(area) * 100) / 111000; // Convert meters to degrees
 
     points.add(LatLng(lat - offset, lng - offset));
     points.add(LatLng(lat - offset, lng + offset));
@@ -86,8 +116,11 @@ class _SawahDetailPageState extends State<SawahDetailPage>
   void _generateDefaultPolygon() {
     final lat = _sawah.latitude ?? 3.1390;
     final lng = _sawah.longitude ?? 101.6869;
-    final area = _sawah.areaHectares ?? 1.0;
-    final offset = area * 0.001;
+    final area = _sawah.areaHectares ?? 1.0; // Default 1 hectare
+
+    // Generate polygon with correct area calculation
+    // 1 hectare = 100m x 100m, so we need to convert meters to degrees
+    final offset = (math.sqrt(area) * 100) / 111000; // Convert meters to degrees
 
     _polygonPoints = [
       LatLng(lat - offset, lng - offset),
@@ -95,6 +128,8 @@ class _SawahDetailPageState extends State<SawahDetailPage>
       LatLng(lat + offset, lng + offset),
       LatLng(lat + offset, lng - offset),
     ];
+
+    print('Generated default polygon with ${_polygonPoints.length} points for area: ${area}ha, offset: ${offset.toStringAsFixed(6)}°');
   }
 
   @override
@@ -844,15 +879,16 @@ class _SawahDetailPageState extends State<SawahDetailPage>
               // Google Maps hybrid mode: satellite imagery with place names, roads, and geographic labels
             ),
 
-            // Polygon Layer - Enhanced visibility for Google Maps hybrid
+            // Polygon Layer - Same style as add new sawah
             if (_polygonPoints.isNotEmpty)
               PolygonLayer(
                 polygons: [
                   Polygon(
                     points: _polygonPoints,
-                    borderColor: Colors.yellow,
-                    color: Colors.yellow.withValues(alpha: 0.4),
-                    borderStrokeWidth: 4.0,
+                    borderColor: Colors.green,
+                    color: Colors.green.withValues(alpha: 0.3),
+                    borderStrokeWidth: 3.0,
+                    isFilled: true,
                     label: _sawah.name,
                     labelStyle: const TextStyle(
                       color: Colors.black,
@@ -864,13 +900,13 @@ class _SawahDetailPageState extends State<SawahDetailPage>
                 ],
               ),
 
-            // Point Marker for Field Location - Optimized for Satellite View
+            // Point Marker for Field Location - Appropriate size for land area
             MarkerLayer(
               markers: [
                 Marker(
                   point: LatLng(lat, lng),
-                  width: 35,
-                  height: 35,
+                  width: 24,
+                  height: 24,
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.red,
@@ -878,21 +914,47 @@ class _SawahDetailPageState extends State<SawahDetailPage>
                       border: Border.all(color: Colors.white, width: 3),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.6),
+                          color: Colors.black.withValues(alpha: 0.7),
                           blurRadius: 4,
                           offset: const Offset(0, 2),
                         ),
                       ],
                     ),
-                    child: Icon(
-                      Icons.location_on,
+                    child: const Icon(
+                      Icons.agriculture,
                       color: Colors.white,
-                      size: 20,
+                      size: 12,
                     ),
                   ),
                 ),
               ],
             ),
+
+            // Polygon Vertices - Visible markers for land boundaries
+            if (_polygonPoints.length >= 2 && !_isDrawingMode)
+              MarkerLayer(
+                markers: _polygonPoints.map((point) {
+                  return Marker(
+                    point: point,
+                    width: 16,
+                    height: 16,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.blue,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.white, width: 2),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.7),
+                            blurRadius: 3,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
 
             // Measurement Labels (between polygon points)
             if (_polygonPoints.length >= 2 && !_isDrawingMode)
@@ -900,7 +962,7 @@ class _SawahDetailPageState extends State<SawahDetailPage>
                 markers: _generateDistanceMarkers(),
               ),
 
-            // Drawing points (when in drawing mode) - Enhanced visibility
+            // Drawing points (when in drawing mode) - Small geometry points
             if (_isDrawingMode && _polygonPoints.isNotEmpty)
               MarkerLayer(
                 markers: _polygonPoints.asMap().entries.map((entry) {
@@ -908,18 +970,18 @@ class _SawahDetailPageState extends State<SawahDetailPage>
                   final point = entry.value;
                   return Marker(
                     point: point,
-                    width: 45,
-                    height: 45,
+                    width: 16,
+                    height: 16,
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.orange,
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white, width: 3),
+                        border: Border.all(color: Colors.white, width: 2),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.5),
-                            blurRadius: 6,
-                            offset: const Offset(0, 3),
+                            color: Colors.black.withValues(alpha: 0.8),
+                            blurRadius: 2,
+                            offset: const Offset(0, 1),
                           ),
                         ],
                       ),
@@ -928,7 +990,7 @@ class _SawahDetailPageState extends State<SawahDetailPage>
                           '${index + 1}',
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
+                            fontSize: 8,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

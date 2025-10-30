@@ -3,6 +3,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'dart:math';
 import '../../../../../core/models/simplified_sawah_model.dart';
 import '../../../../../data/repositories/simplified_sawah_repository.dart';
+import '../../../../../core/services/location_code_service.dart';
 
 class AddFieldScreen extends StatefulWidget {
   const AddFieldScreen({super.key});
@@ -32,13 +33,22 @@ class _AddFieldScreenState extends State<AddFieldScreen> {
   final Set<Marker> _markers = {};
   final Set<Polygon> _polygons = {};
   final List<LatLng> _polygonPoints = [];
-  bool _showMap = true;
+  final bool _showMap = true;
   bool _isDrawingPolygon = false;
   bool _showFullscreenMap = false;
 
   // Auto-naming variables
   List<String> _suggestedNames = [];
   bool _showNameSuggestions = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Auto-set default location and generate name when screen opens
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _getCurrentLocation();
+    });
+  }
 
   @override
   void dispose() {
@@ -245,80 +255,69 @@ class _AddFieldScreenState extends State<AddFieldScreen> {
     return areaHectares;
   }
 
-  void _generateSuggestedNames() {
-    final suggestions = <String>[];
-
-    // Generate names based on different criteria
-    suggestions.addAll(_generateLocationBasedNames());
-    suggestions.addAll(_generateSequentialNames());
-    suggestions.addAll(_generateAreaBasedNames());
-
-    setState(() {
-      _suggestedNames = suggestions.take(6).toList(); // Take top 6 suggestions
-      _showNameSuggestions = _suggestedNames.isNotEmpty;
-    });
-  }
-
-  List<String> _generateLocationBasedNames() {
-    final names = <String>[];
-    final locationText = _locationController.text.trim();
-
-    if (locationText.isNotEmpty) {
-      // Extract place names from coordinates or location text
-      if (locationText.contains(',')) {
-        // Coordinates format: lat,lng
-        final coords = locationText.split(',');
-        if (coords.length == 2) {
-          final lat = double.tryParse(coords[0].trim());
-          final lng = double.tryParse(coords[1].trim());
-
-          if (lat != null && lng != null) {
-            // Generate names based on coordinates
-            names.add('Sawah K${lat.toStringAsFixed(2).replaceAll('.', '')}');
-            names.add('Sawah L${lng.toStringAsFixed(2).replaceAll('.', '')}');
-          }
-        }
-      } else {
-        // Location name format
-        final words = locationText.split(' ').where((w) => w.isNotEmpty).take(2);
-        if (words.isNotEmpty) {
-          final locationName = words.map((w) => w[0].toUpperCase() + w.substring(1).toLowerCase()).join(' ');
-          names.add('Sawah $locationName');
-          names.add('Kawasan $locationName');
-        }
-      }
+  void _generateSuggestedNames() async {
+    if (_selectedLocation == null) {
+      setState(() {
+        _suggestedNames = [];
+        _showNameSuggestions = false;
+      });
+      return;
     }
 
-    return names;
-  }
+    try {
+      // Dapatkan kod lokasi berdasarkan coordinates
+      final locationCode = await LocationCodeService.getLocationCode(_selectedLocation!);
 
-  List<String> _generateSequentialNames() {
-    final names = <String>[];
-    final now = DateTime.now();
+      // Dapatkan bilangan sawah sedia ada untuk kira nombor urut
+      final sequenceNumber = await _getNextSequenceNumber(locationCode);
 
-    // Generate sequential names based on date and time
-    names.add('Sawah ${now.day}${now.month}${now.year}');
-    names.add('Lot ${now.hour}${now.minute}');
-    names.add('Petak ${now.millisecondsSinceEpoch.toString().substring(7)}');
+      // Ambil musim semasa (default 1)
+      final currentSeason = 1; // Boleh ditambah logic untuk season calculation
 
-    return names;
-  }
+      // Generate nama auto
+      final autoName = await LocationCodeService.generateSawahName(
+        position: _selectedLocation!,
+        sequenceNumber: sequenceNumber,
+        season: currentSeason,
+      );
 
-  List<String> _generateAreaBasedNames() {
-    final names = <String>[];
-    final area = double.tryParse(_sizeController.text) ?? 0.0;
+      setState(() {
+        // Isi field nama dengan auto-generated name
+        _nameController.text = autoName;
+        _suggestedNames = [autoName]; // Show the auto-generated name as primary suggestion
+        _showNameSuggestions = true;
+      });
 
-    if (area > 0) {
-      if (area < 1) {
-        names.add('Sawah Kecil ${(area * 10000).toStringAsFixed(0)}m²');
-      } else if (area < 5) {
-        names.add('Sawah ${area.toStringAsFixed(1)} Ha');
-      } else {
-        names.add('Sawah Besar ${area.toStringAsFixed(1)} Ha');
-      }
+    } catch (e) {
+      print('Error generating suggested name: $e');
+      // Fallback ke nama default
+      final fallbackName = 'LOC-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
+      setState(() {
+        _nameController.text = fallbackName;
+        _suggestedNames = [fallbackName];
+        _showNameSuggestions = true;
+      });
     }
+  }
 
-    return names;
+  Future<int> _getNextSequenceNumber(String locationCode) async {
+    try {
+      // Dapatkan semua sawah dari database
+      final existingSawahs = await SimplifiedSawahRepository.getAll();
+
+      // Kira bilangan sawah dengan kod lokasi yang sama
+      int count = 0;
+      for (final sawah in existingSawahs) {
+        if (sawah.name.startsWith(locationCode)) {
+          count++;
+        }
+      }
+
+      return count + 1; // Return next sequence number
+    } catch (e) {
+      print('Error getting next sequence number: $e');
+      return 1; // Default to 1 if error
+    }
   }
 
   void _selectSuggestedName(String name) {
@@ -655,7 +654,7 @@ class _AddFieldScreenState extends State<AddFieldScreen> {
         TextFormField(
           controller: _nameController,
           decoration: InputDecoration(
-            hintText: 'Contoh: Sawah Padi Bukit Jalil',
+            hintText: 'Pilih lokasi di peta untuk auto-generate nama (contoh: KL-01-M1)',
             filled: true,
             fillColor: _showNameSuggestions ? Colors.blue[50] : Colors.grey[50],
             border: OutlineInputBorder(
