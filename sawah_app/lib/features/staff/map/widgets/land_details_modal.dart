@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../../models/sawah.dart';
+import '../../../../core/models/simplified_sawah_model.dart';
 
 class LandDetailsModal extends StatelessWidget {
-  final Sawah land;
+  final SimplifiedSawah land;
 
   const LandDetailsModal({super.key, required this.land});
 
@@ -17,14 +18,14 @@ class LandDetailsModal extends StatelessWidget {
           Row(
             children: [
               Icon(
-                land.disewakan ? Icons.home : Icons.agriculture,
-                color: land.disewakan ? Colors.red : Colors.green,
+                (land.leaseStart != null && land.leaseEnd != null) ? Icons.home : Icons.agriculture,
+                color: (land.leaseStart != null && land.leaseEnd != null) ? Colors.red : Colors.green,
                 size: 24,
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  land.nama,
+                  land.name,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -34,11 +35,11 @@ class LandDetailsModal extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: land.disewakan ? Colors.red : Colors.green,
+                  color: (land.leaseStart != null && land.leaseEnd != null) ? Colors.red : Colors.green,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  land.disewakan ? 'LEASED' : 'AVAILABLE',
+                  (land.leaseStart != null && land.leaseEnd != null) ? 'LEASED' : 'AVAILABLE',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 12,
@@ -49,14 +50,14 @@ class LandDetailsModal extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text('Location: ${land.lokasi}'),
-          if (land.disewakan) ...[
+          Text('Location: ${land.latitude != null && land.longitude != null ? "${land.latitude}, ${land.longitude}" : "Unknown"}'),
+          if (land.leaseStart != null && land.leaseEnd != null) ...[
             const SizedBox(height: 8),
             Text(
-              'Lease Start: ${land.tarikhMulaSewa?.toString().split(' ')[0] ?? 'N/A'}',
+              'Lease Start: ${land.leaseStart?.toString().split(' ')[0] ?? 'N/A'}',
             ),
             Text(
-              'Lease End: ${land.tarikhTamatSewa?.toString().split(' ')[0] ?? 'N/A'}',
+              'Lease End: ${land.leaseEnd?.toString().split(' ')[0] ?? 'N/A'}',
             ),
           ],
           const SizedBox(height: 16),

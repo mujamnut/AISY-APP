@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../screens/login_screen.dart';
 import '../../../../models/sawah.dart';
+import '../../../../core/models/simplified_sawah_model.dart';
 import '../../../admin/operations/data/tasks_repository.dart';
-import '../../../admin/field_management/data/lands_repository.dart';
+import '../../../../data/repositories/simplified_sawah_repository.dart';
 import '../../task/screens/task_screen.dart';
 import '../../notifications/screens/notifications_screen.dart';
 import '../../map/screens/staff_map_screen.dart';
@@ -44,7 +45,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha:0.05),
               blurRadius: 8,
               offset: const Offset(0, -2),
             ),
@@ -90,7 +91,7 @@ class StaffHomeContent extends StatefulWidget {
 class _StaffHomeContentState extends State<StaffHomeContent> {
   String _displayName = 'Ethan';
   List<TaskItem> _tasks = [];
-  List<Sawah> _lands = [];
+  List<SimplifiedSawah> _lands = [];
   bool _isLoading = true;
 
   @override
@@ -131,7 +132,7 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
           .toList();
 
       // Load all lands for reference
-      final lands = await LandsRepository.fetchAll();
+      final lands = await SimplifiedSawahRepository.getAll();
 
       if (!mounted) return;
 
@@ -141,7 +142,7 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
         _isLoading = false;
       });
     } catch (e) {
-      print('Error loading staff home data: $e');
+      debugPrint('Error loading staff home data: $e');
       if (mounted) {
         setState(() => _isLoading = false);
       }
@@ -272,16 +273,13 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
                     ...(_tasks.take(3).map((task) {
                       final land = _lands.firstWhere(
                         (land) => land.id == (task.landId ?? ''),
-                        orElse: () => Sawah(
+                        orElse: () => SimplifiedSawah(
                           id: 'unknown',
-                          nama: 'Unknown Land',
+                          name: 'Unknown Land',
                           createdAt: DateTime.now(),
-                          luasHektar: 0.0,
-                          lokasi: 'Unknown',
-                          disewakan: false,
-                          penyewa: null,
-                          hargaSewa: 0.0,
-                          userId: '',
+                          areaHectares: 0.0,
+                          latitude: 0.0,
+                          longitude: 0.0,
                         ),
                       );
 
@@ -290,7 +288,7 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
                         child: _TaskItem(
                           indexLabel: 'Task ${_tasks.indexOf(task) + 1}',
                           title: task.title ?? 'Untitled Task',
-                          subtitle: land.nama,
+                          subtitle: land.name,
                           color: _getTaskColor(task.status ?? 'pending'),
                         ),
                       );
@@ -318,7 +316,7 @@ class _SummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.green.withOpacity(0.15)),
+        border: Border.all(color: Colors.green.withValues(alpha:0.15)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -327,7 +325,7 @@ class _SummaryCard extends StatelessWidget {
             title,
             style: TextStyle(
               fontSize: 14,
-              color: Colors.black.withOpacity(0.7),
+              color: Colors.black.withValues(alpha:0.7),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -355,7 +353,7 @@ class _NextTaskCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.green.withOpacity(0.15)),
+        border: Border.all(color: Colors.green.withValues(alpha:0.15)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -364,7 +362,7 @@ class _NextTaskCard extends StatelessWidget {
             'Next Task',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.black.withOpacity(0.7),
+              color: Colors.black.withValues(alpha:0.7),
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -426,7 +424,7 @@ class _TaskItem extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: TextStyle(color: Colors.black.withOpacity(0.6)),
+                  style: TextStyle(color: Colors.black.withValues(alpha:0.6)),
                 ),
                 const SizedBox(height: 10),
                 SizedBox(
@@ -437,7 +435,7 @@ class _TaskItem extends StatelessWidget {
                     label: const Text('Start'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.black,
-                      side: BorderSide(color: Colors.black.withOpacity(0.15)),
+                      side: BorderSide(color: Colors.black.withValues(alpha:0.15)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(22),
                       ),
@@ -549,12 +547,13 @@ class _StaffProfileScreenState extends State<StaffProfileScreen> {
       int completed = 0, inProg = 0, pending = 0;
       for (final t in mine) {
         final s = t.status.toLowerCase();
-        if (s == 'completed')
+        if (s == 'completed') {
           completed++;
-        else if (s == 'in_progress' || s == 'in progress')
+        } else if (s == 'in_progress' || s == 'in progress') {
           inProg++;
-        else
+        } else {
           pending++;
+        }
       }
 
       if (!mounted) return;
@@ -790,12 +789,12 @@ class _InfoTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.black.withOpacity(0.08)),
+        border: Border.all(color: Colors.black.withValues(alpha:0.08)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: TextStyle(color: Colors.black.withOpacity(0.6))),
+          Text(title, style: TextStyle(color: Colors.black.withValues(alpha:0.6))),
           const SizedBox(height: 10),
           Text(
             value,
@@ -822,35 +821,7 @@ class _StatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: TextStyle(color: Colors.black.withOpacity(0.7))),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WideStatCard extends StatelessWidget {
-  const _WideStatCard({required this.title, required this.value});
-  final String title;
-  final String value;
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.green[50],
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: TextStyle(color: Colors.black.withOpacity(0.7))),
+          Text(title, style: TextStyle(color: Colors.black.withValues(alpha:0.7))),
           const SizedBox(height: 8),
           Text(
             value,
@@ -896,7 +867,7 @@ class _RecentTaskItem extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: TextStyle(color: Colors.black.withOpacity(0.6)),
+                  style: TextStyle(color: Colors.black.withValues(alpha:0.6)),
                 ),
               ],
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart' as gmap;
 import '../../../../models/sawah.dart';
+import '../../../../core/models/simplified_sawah_model.dart';
 import '../controller.dart';
 import '../widgets/map_legend.dart';
 import '../widgets/land_details_modal.dart';
@@ -51,17 +52,18 @@ class _StaffMapScreenState extends State<StaffMapScreen> {
     super.dispose();
   }
 
-  List<Sawah> get _searchResults {
+  List<SimplifiedSawah> get _searchResults {
     if (_searchQuery.trim().isEmpty) return const [];
     final q = _searchQuery.toLowerCase();
     // Search within the currently filtered lands list
     return _mapController.filteredLands.where((land) {
-      return land.nama.toLowerCase().contains(q) ||
-          land.lokasi.toLowerCase().contains(q);
+      return land.name.toLowerCase().contains(q) ||
+          ((land.latitude?.toString() ?? '').contains(q) ||
+           (land.longitude?.toString() ?? '').contains(q));
     }).toList();
   }
 
-  void _goToLand(Sawah land) {
+  void _goToLand(SimplifiedSawah land) {
     final coords = _mapController.extractCoordinatesFromLand(land);
     if (coords != null) {
       _gmController?.animateCamera(
@@ -114,7 +116,7 @@ class _StaffMapScreenState extends State<StaffMapScreen> {
     return markers;
   }
 
-  void _showLandDetails(Sawah land) {
+  void _showLandDetails(SimplifiedSawah land) {
     showModalBottomSheet(
       context: context,
       builder: (context) => LandDetailsModal(land: land),
@@ -157,7 +159,7 @@ class _StaffMapScreenState extends State<StaffMapScreen> {
                       return ListTile(
                         title: Text(land.nama),
                         subtitle: Text(
-                          land.lokasi,
+                          land.lokasi ?? 'Unknown location',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -266,7 +268,7 @@ class _StaffMapScreenState extends State<StaffMapScreen> {
                                 ),
                                 title: Text(land.nama),
                                 subtitle: Text(
-                                  land.lokasi,
+                                  land.lokasi ?? 'Unknown location',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),

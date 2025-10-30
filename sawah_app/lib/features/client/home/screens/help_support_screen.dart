@@ -132,6 +132,8 @@ class _FaqTileState extends State<_FaqTile> {
           widget.q,
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
         ),
+        trailing: Icon(expanded ? Icons.expand_less : Icons.expand_more),
+        onExpansionChanged: (val) => setState(() => expanded = val),
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 8, right: 8, bottom: 12),
@@ -141,8 +143,6 @@ class _FaqTileState extends State<_FaqTile> {
             ),
           ),
         ],
-        trailing: Icon(expanded ? Icons.expand_less : Icons.expand_more),
-        onExpansionChanged: (val) => setState(() => expanded = val),
       ),
     );
   }

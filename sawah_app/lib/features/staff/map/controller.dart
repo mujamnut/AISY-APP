@@ -4,14 +4,15 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../models/sawah.dart';
-import '../../../features/admin/field_management/data/lands_repository.dart';
+import '../../../core/models/simplified_sawah_model.dart';
+import '../../../data/repositories/simplified_sawah_repository.dart';
 
 class StaffMapController extends ChangeNotifier {
   final MapController mapController = MapController();
   LatLng _center = const LatLng(3.1390, 101.6869); // KL
   double _zoom = 13.0;
   bool _locating = false;
-  List<Sawah> _lands = [];
+  List<SimplifiedSawah> _lands = [];
   bool _isLoadingLands = true;
   String _selectedFilter = 'All'; // All, Leased, Available
 
@@ -19,11 +20,11 @@ class StaffMapController extends ChangeNotifier {
   LatLng get center => _center;
   double get zoom => _zoom;
   bool get locating => _locating;
-  List<Sawah> get lands => _lands;
+  List<SimplifiedSawah> get lands => _lands;
   bool get isLoadingLands => _isLoadingLands;
   String get selectedFilter => _selectedFilter;
 
-  List<Sawah> get filteredLands {
+  List<SimplifiedSawah> get filteredLands {
     switch (_selectedFilter) {
       case 'Leased':
         return _lands.where((land) => land.disewakan).toList();
@@ -46,7 +47,7 @@ class StaffMapController extends ChangeNotifier {
       _isLoadingLands = true;
       notifyListeners();
 
-      final lands = await LandsRepository.fetchAll();
+      final lands = await SimplifiedSawahRepository.getAll();
       _lands = lands;
 
       // Center map to show all lands if available
@@ -93,7 +94,7 @@ class StaffMapController extends ChangeNotifier {
 
   // Extract coordinates from land data
   // TODO: Update this when geometry data is available
-  LatLng? extractCoordinatesFromLand(Sawah land) {
+  LatLng? extractCoordinatesFromLand(SimplifiedSawah land) {
     try {
       // Generate pseudo-coordinates based on land ID hash
       // In real implementation, this should extract from geometry column
@@ -233,7 +234,7 @@ class StaffMapController extends ChangeNotifier {
   }
 
   // Callback for land marker tap
-  void onLandMarkerTapped(Sawah land) {
+  void onLandMarkerTapped(SimplifiedSawah land) {
     // This will be handled by the UI layer
     // The controller just notifies that a marker was tapped
     notifyListeners();

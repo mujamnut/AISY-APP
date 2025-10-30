@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart' show ChangeNotifierProvider, Consumer;
 import '../controller.dart';
 import '../../../../screens/login_screen.dart';
 import '../../../../services/supabase_service.dart';
@@ -63,14 +62,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: _controller,
-      child: Scaffold(
-        backgroundColor: Colors.grey[50],
-        body: SafeArea(
-          child: Consumer<ProfileController>(
-            builder: (context, controller, child) {
-              if (controller.isLoading) {
+    return Scaffold(
+      backgroundColor: Colors.grey[50],
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: _controller,
+          builder: (context, child) {
+            if (_controller.isLoading) {
                 return const Center(
                   child: CircularProgressIndicator(
                     valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
@@ -78,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 );
               }
 
-              if (controller.error != null) {
+              if (_controller.error != null) {
                 return Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -101,7 +99,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 32),
                         child: Text(
-                          controller.error!,
+                          _controller.error!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14,
@@ -112,8 +110,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () {
-                          controller.clearError();
-                          controller.loadClientProfile();
+                          _controller.clearError();
+                          _controller.loadClientProfile();
                         },
                         child: const Text('Cuba Lagi'),
                       ),
@@ -123,7 +121,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }
 
               // Populate fields when data is loaded
-              if (controller.userProfile != null && !_isEditing) {
+              if (_controller.userProfile != null && !_isEditing) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   _populateFields();
                 });
@@ -138,13 +136,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           const SizedBox(height: 8),
-                          
+
                           // Avatar
                           CircleAvatar(
                             radius: 56,
                             backgroundColor: Colors.green[100],
                             child: Text(
-                              controller.userProfile?.name.substring(0, 1).toUpperCase() ?? 'U',
+                              _controller.userProfile?.name.substring(0, 1).toUpperCase() ?? 'U',
                               style: TextStyle(
                                 fontSize: 32,
                                 fontWeight: FontWeight.bold,
@@ -153,12 +151,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ),
                           const SizedBox(height: 16),
-                          
+
                           // Profile Info
                           if (_isEditing) ...[
                             _buildEditForm(),
                           ] else ...[
-                            _buildProfileDisplay(controller),
+                            _buildProfileDisplay(_controller),
                           ],
                           
                           if (_isEditing) ...[
@@ -202,8 +200,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ],
               );
-            },
-          ),
+          },
         ),
       ),
     );

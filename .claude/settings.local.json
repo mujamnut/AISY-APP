@@ -1,0 +1,35 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "5b5002f0f50e4f239b77ae070dd1c834.ZSTjt4CYseaxD5cT",
+    "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-4.6"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(find:*)",
+      "Bash(flutter pub get:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter build:*)",
+      "Bash(npx @modelcontextprotocol/inspector:*)",
+      "Bash(flutter pub add:*)",
+      "Bash(flutter run)",
+      "Bash(timeout:*)",
+      "Bash(flutter run:*)",
+      "Bash(nc:*)",
+      "Bash(flutter clean:*)",
+      "Bash(cat:*)",
+      "Bash(dart analyze:*)",
+      "Bash(git log:*)",
+      "Bash(flutter pub run:*)",
+      "Bash(dart test:*)",
+      "Bash(dart:*)",
+      "Bash(git checkout:*)",
+      "Bash(git restore:*)",
+      "Bash(flutter:*)",
+      "Bash(taskkill:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

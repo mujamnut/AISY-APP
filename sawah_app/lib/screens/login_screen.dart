@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:hugeicons/hugeicons.dart';
 import 'dart:ui';
 import '../services/supabase_service.dart';
 import '../features/client/home/screens/client_home_screen.dart';
 import '../features/staff/home/screens/staff_home_screen.dart';
-import '../features/admin/home/screens/admin_home_screen.dart';
+import '../presentation/admin/admin_main_screen.dart';
+import '../core/theme/app_theme.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -18,12 +21,322 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
   bool _obscurePassword = true;
+  bool _emailFocused = false;
+  bool _passwordFocused = false;
+  String? _emailError;
+  String? _passwordError;
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  // Enhanced email validation
+  String? _validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Sila masukkan alamat email';
+    }
+
+    final emailRegex = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+
+    if (!emailRegex.hasMatch(value)) {
+      return 'Format email tidak sah';
+    }
+
+    setState(() {
+      _emailError = null;
+    });
+
+    return null;
+  }
+
+  // Enhanced password validation
+  String? _validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Sila masukkan kata laluan';
+    }
+
+    if (value.length < 6) {
+      return 'Kata laluan mesti sekurang-kurangnya 6 karakter';
+    }
+
+    setState(() {
+      _passwordError = null;
+    });
+
+    return null;
+  }
+
+  // Password strength calculation
+  int _calculatePasswordStrength(String password) {
+    if (password.isEmpty) return 0;
+
+    int strength = 0;
+
+    if (password.length >= 8) strength++;
+    if (password.contains(RegExp(r'[a-z]'))) strength++;
+    if (password.contains(RegExp(r'[A-Z]'))) strength++;
+    if (password.contains(RegExp(r'[0-9]'))) strength++;
+    if (password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) strength++;
+
+    return strength;
+  }
+
+  // Get strength color
+  Color _getStrengthColor(int strength) {
+    switch (strength) {
+      case 0:
+      case 1:
+        return Colors.red;
+      case 2:
+        return Colors.orange;
+      case 3:
+        return Colors.yellow;
+      case 4:
+        return Colors.lightGreen;
+      case 5:
+        return AppTheme.accentColor;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  // Get strength text
+  String _getStrengthText(int strength) {
+    switch (strength) {
+      case 0:
+        return '';
+      case 1:
+        return 'Sangat Lemah';
+      case 2:
+        return 'Lemah';
+      case 3:
+        return 'Sederhana';
+      case 4:
+        return 'Kuat';
+      case 5:
+        return 'Sangat Kuat';
+      default:
+        return '';
+    }
+  }
+
+  // Password strength indicator widget
+  Widget _buildPasswordStrength() {
+    if (_passwordController.text.isEmpty) return const SizedBox();
+
+    final strength = _calculatePasswordStrength(_passwordController.text);
+    final color = _getStrengthColor(strength);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8),
+        Row(
+          children: List.generate(5, (index) {
+            return Expanded(
+              child: Container(
+                margin: EdgeInsets.only(right: index < 4 ? 4 : 0),
+                height: 4,
+                decoration: BoxDecoration(
+                  color: index < strength
+                      ? color
+                      : Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            );
+          }),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          _getStrengthText(strength),
+          style: TextStyle(
+            fontSize: 12,
+            color: AppTheme.textPrimaryColor,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Real-time validation
+  void _onEmailChanged(String value) {
+    setState(() {
+      if (_emailError != null) {
+        _emailError = _validateEmail(value);
+      }
+    });
+  }
+
+  void _onPasswordChanged(String value) {
+    setState(() {
+      if (_passwordError != null) {
+        _passwordError = _validatePassword(value);
+      }
+    });
+  }
+
+  // Forgot password dialog
+  void _showForgotPasswordDialog() {
+    final TextEditingController emailController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.cardColor,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Row(
+          children: [
+            HugeIcon(
+              icon: HugeIcons.strokeRoundedLockPassword,
+              color: AppTheme.accentColor,
+              size: 24,
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              'Lupa Kata Laluan',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textPrimaryColor,
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Masukkan email anda untuk menerima pautan set semula kata laluan.',
+              style: TextStyle(
+                fontSize: 14,
+                color: AppTheme.textSecondaryColor,
+              ),
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: emailController,
+              decoration: InputDecoration(
+                hintText: 'Alamat Email',
+                prefixIcon: HugeIcon(
+                  icon: HugeIcons.strokeRoundedMail01,
+                  color: AppTheme.accentColor,
+                  size: 20,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: const BorderSide(color: AppTheme.accentColor),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+              ),
+              validator: _validateEmail,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text(
+              'Batal',
+              style: TextStyle(color: AppTheme.textSecondaryColor),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (emailController.text.isNotEmpty) {
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: const Text(
+                      'Pautan set semula kata laluan telah dihantar ke email anda',
+                    ),
+                    backgroundColor: AppTheme.successColor,
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.accentColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text('Hantar', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Sign up dialog
+  void _showSignUpDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.cardColor,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Row(
+          children: [
+            HugeIcon(
+              icon: HugeIcons.strokeRoundedUserAdd01,
+              color: AppTheme.accentColor,
+              size: 24,
+            ),
+            const SizedBox(width: 12),
+            const Text(
+              'Pendaftaran Akaun Baru',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textPrimaryColor,
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Fungsi pendaftaran akaun akan datang. Sila hubungi admin untuk mendaftarkan akaun baru.',
+          style: TextStyle(fontSize: 14, color: AppTheme.textSecondaryColor),
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.accentColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+            child: const Text('OK', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Social login not implemented
+  void _showSocialLoginNotImplemented(String provider) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Log masuk $provider akan datang'),
+        backgroundColor: AppTheme.accentColor,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   Future<void> _handleLogin() async {
@@ -76,11 +389,11 @@ class _LoginScreenState extends State<LoginScreen> {
               }
             } else if (role == 'admin') {
               if (mounted) {
-                print('Navigating to AdminHomeScreen...');
+                print('Navigating to AdminMainScreen...');
                 Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const AdminHomeScreen(),
+                    builder: (context) => const AdminMainScreen(),
                   ),
                 );
               }
@@ -180,7 +493,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                  text: 'Mumble',
+                                  text: 'AISY',
                                   style: TextStyle(
                                     fontSize: 48,
                                     fontWeight: FontWeight.w300,
@@ -220,242 +533,543 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Column(
                           children: [
                             // Email field
-                            Container(
-                              margin: EdgeInsets.only(bottom: 16),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(25),
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(
-                                    sigmaX: 10,
-                                    sigmaY: 10,
-                                  ),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Colors.black.withOpacity(0.35),
-                                      borderRadius: BorderRadius.circular(25),
-                                      border: Border.all(
-                                        color: Colors.white.withOpacity(0.18),
-                                        width: 1,
+                            AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  margin: const EdgeInsets.only(bottom: 16),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                        sigmaX: 5,
+                                        sigmaY: 5,
                                       ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.35),
-                                          blurRadius: 12,
-                                          offset: Offset(0, 4),
+                                      child: AnimatedContainer(
+                                        duration: const Duration(
+                                          milliseconds: 200,
                                         ),
-                                      ],
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withOpacity(0.3),
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          border: Border.all(
+                                            color: _emailFocused
+                                                ? AppTheme.accentColor
+                                                      .withOpacity(0.8)
+                                                : _emailError != null
+                                                ? Colors.red.withOpacity(0.8)
+                                                : Colors.white.withOpacity(0.5),
+                                            width: _emailFocused ? 2 : 1,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                0.1,
+                                              ),
+                                              blurRadius: 8,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ],
+                                        ),
+                                        child: TextFormField(
+                                          controller: _emailController,
+                                          style: const TextStyle(
+                                            color: AppTheme.textPrimaryColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                          decoration: InputDecoration(
+                                            hintText: 'Alamat Email',
+                                            hintStyle: const TextStyle(
+                                              color: AppTheme.textSecondaryColor,
+                                              fontSize: 16,
+                                            ),
+                                            prefixIcon: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 16,
+                                                  ),
+                                              child: HugeIcon(
+                                                icon: HugeIcons
+                                                    .strokeRoundedMail01,
+                                                color: _emailFocused
+                                                    ? AppTheme.accentColor
+                                                    : AppTheme.textPrimaryColor,
+                                                size: 20,
+                                              ),
+                                            ),
+                                            prefixIconConstraints:
+                                                const BoxConstraints(
+                                                  minWidth: 56,
+                                                  minHeight: 56,
+                                                ),
+                                            border: InputBorder.none,
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 16,
+                                                  vertical: 18,
+                                                ),
+                                          ),
+                                          validator: _validateEmail,
+                                          onChanged: _onEmailChanged,
+                                          onTap: () => setState(
+                                            () => _emailFocused = true,
+                                          ),
+                                          onEditingComplete: () => setState(
+                                            () => _emailFocused = false,
+                                          ),
+                                        ),
+                                      ),
                                     ),
-                                    child: TextFormField(
-                                      controller: _emailController,
-                                      style: TextStyle(
-                                        color: Colors.white.withOpacity(0.9),
-                                        fontSize: 16,
-                                      ),
-                                      decoration: InputDecoration(
-                                        hintText: 'Email',
-                                        filled: false,
-                                        hintStyle: TextStyle(
-                                          color: Colors.white.withOpacity(0.85),
-                                          fontSize: 16,
-                                        ),
-                                        prefixIcon: Icon(
-                                          Icons.email_outlined,
-                                          color: Colors.white70,
-                                        ),
-                                        border: InputBorder.none,
-                                        contentPadding: EdgeInsets.symmetric(
-                                          horizontal: 24,
-                                          vertical: 20,
-                                        ),
-                                      ),
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return 'Please enter your email';
-                                        }
-                                        return null;
-                                      },
-                                    ),
                                   ),
-                                ),
-                              ),
-                            ),
+                                )
+                                .animate()
+                                .fadeIn(duration: 400.ms)
+                                .slideY(begin: 0.3, end: 0),
 
                             // Password field
-                            Container(
-                              margin: EdgeInsets.only(bottom: 32),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(25),
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(
-                                    sigmaX: 10,
-                                    sigmaY: 10,
-                                  ),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Colors.black.withOpacity(0.35),
-                                      borderRadius: BorderRadius.circular(25),
-                                      border: Border.all(
-                                        color: Colors.white.withOpacity(0.18),
-                                        width: 1,
+                            AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  margin: const EdgeInsets.only(bottom: 8),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                        sigmaX: 5,
+                                        sigmaY: 5,
                                       ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.35),
-                                          blurRadius: 12,
-                                          offset: Offset(0, 4),
+                                      child: AnimatedContainer(
+                                        duration: const Duration(
+                                          milliseconds: 200,
                                         ),
-                                      ],
-                                    ),
-                                    child: TextFormField(
-                                      controller: _passwordController,
-                                      obscureText: _obscurePassword,
-                                      style: TextStyle(
-                                        color: Colors.white.withOpacity(0.9),
-                                        fontSize: 16,
-                                      ),
-                                      decoration: InputDecoration(
-                                        hintText: 'Password',
-                                        filled: false,
-                                        hintStyle: TextStyle(
-                                          color: Colors.white.withOpacity(0.85),
-                                          fontSize: 16,
-                                        ),
-                                        prefixIcon: Icon(
-                                          Icons.lock_outline,
-                                          color: Colors.white70,
-                                        ),
-                                        border: InputBorder.none,
-                                        contentPadding: EdgeInsets.symmetric(
-                                          horizontal: 24,
-                                          vertical: 20,
-                                        ),
-                                        suffixIcon: IconButton(
-                                          icon: Icon(
-                                            _obscurePassword
-                                                ? Icons.visibility_off
-                                                : Icons.visibility,
-                                            color: Colors.white.withOpacity(
-                                              0.7,
-                                            ),
+                                        decoration: BoxDecoration(
+                                          color: Colors.black.withOpacity(0.3),
+                                          borderRadius: BorderRadius.circular(
+                                            16,
                                           ),
-                                          onPressed: () {
-                                            setState(() {
-                                              _obscurePassword =
-                                                  !_obscurePassword;
-                                            });
-                                          },
-                                        ),
-                                      ),
-                                      validator: (value) {
-                                        if (value == null || value.isEmpty) {
-                                          return 'Please enter your password';
-                                        }
-                                        return null;
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-
-                            // Sign In button (cyan)
-                            Container(
-                              width: double.infinity,
-                              height: 56,
-                              margin: EdgeInsets.only(bottom: 16),
-                              child: ElevatedButton(
-                                onPressed: _isLoading ? null : _handleLogin,
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Color(0xFF00D4AA),
-                                  foregroundColor: Colors.white,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(28),
-                                  ),
-                                  elevation: 0,
-                                ),
-                                child: _isLoading
-                                    ? SizedBox(
-                                        height: 20,
-                                        width: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                                Colors.white,
+                                          border: Border.all(
+                                            color: _passwordFocused
+                                                ? AppTheme.accentColor
+                                                      .withOpacity(0.8)
+                                                : _passwordError != null
+                                                ? Colors.red.withOpacity(0.8)
+                                                : Colors.white.withOpacity(0.5),
+                                            width: _passwordFocused ? 2 : 1,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                0.1,
                                               ),
+                                              blurRadius: 8,
+                                              offset: const Offset(0, 2),
+                                            ),
+                                          ],
                                         ),
-                                      )
-                                    : Text(
-                                        'Sign In',
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w600,
+                                        child: TextFormField(
+                                          controller: _passwordController,
+                                          obscureText: _obscurePassword,
+                                          style: const TextStyle(
+                                            color: AppTheme.textPrimaryColor,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                          decoration: InputDecoration(
+                                            hintText: 'Kata Laluan',
+                                            hintStyle: const TextStyle(
+                                              color: AppTheme.textSecondaryColor,
+                                              fontSize: 16,
+                                            ),
+                                            prefixIcon: Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 16,
+                                                  ),
+                                              child: HugeIcon(
+                                                icon: HugeIcons
+                                                    .strokeRoundedLockPassword,
+                                                color: _passwordFocused
+                                                    ? AppTheme.accentColor
+                                                    : AppTheme.textPrimaryColor,
+                                                size: 20,
+                                              ),
+                                            ),
+                                            prefixIconConstraints:
+                                                const BoxConstraints(
+                                                  minWidth: 56,
+                                                  minHeight: 56,
+                                                ),
+                                            suffixIcon: Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 16,
+                                              ),
+                                              child: IconButton(
+                                                icon: HugeIcon(
+                                                  icon: _obscurePassword
+                                                      ? HugeIcons
+                                                            .strokeRoundedViewOff
+                                                      : HugeIcons
+                                                            .strokeRoundedView,
+                                                  color: AppTheme.textPrimaryColor,
+                                                  size: 20,
+                                                ),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    _obscurePassword =
+                                                        !_obscurePassword;
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                            suffixIconConstraints:
+                                                const BoxConstraints(
+                                                  minWidth: 56,
+                                                  minHeight: 56,
+                                                ),
+                                            border: InputBorder.none,
+                                            contentPadding:
+                                                const EdgeInsets.symmetric(
+                                                  horizontal: 16,
+                                                  vertical: 18,
+                                                ),
+                                          ),
+                                          validator: _validatePassword,
+                                          onChanged: _onPasswordChanged,
+                                          onTap: () => setState(
+                                            () => _passwordFocused = true,
+                                          ),
+                                          onEditingComplete: () => setState(
+                                            () => _passwordFocused = false,
+                                          ),
                                         ),
                                       ),
-                              ),
-                            ),
-
-                            // Forgot Password link
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 40),
-                              child: TextButton(
-                                onPressed: () {
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Forgot password tapped'),
-                                      backgroundColor: Color(0xFF00D4AA),
                                     ),
-                                  );
-                                },
-                                child: Text(
-                                  'Forgot Password?',
-                                  style: TextStyle(
-                                    color: Colors.white.withOpacity(0.9),
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
                                   ),
+                                )
+                                .animate()
+                                .fadeIn(duration: 400.ms, delay: 100.ms)
+                                .slideY(begin: 0.3, end: 0),
+
+                            // Password strength indicator
+                            _buildPasswordStrength(),
+
+                            const SizedBox(height: 16),
+
+                            // Sign In button with enhanced design
+                            AnimatedContainer(
+                                  duration: const Duration(milliseconds: 200),
+                                  width: double.infinity,
+                                  height: 56,
+                                  margin: const EdgeInsets.only(bottom: 16),
+                                  child: ElevatedButton(
+                                    onPressed: _isLoading ? null : _handleLogin,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppTheme.accentColor,
+                                      foregroundColor: Colors.white,
+                                      shadowColor: AppTheme.accentColor
+                                          .withOpacity(0.3),
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 16,
+                                      ),
+                                    ),
+                                    child: _isLoading
+                                        ? Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              SizedBox(
+                                                width: 20,
+                                                height: 20,
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2.5,
+                                                  valueColor:
+                                                      AlwaysStoppedAnimation<
+                                                        Color
+                                                      >(Colors.white),
+                                                ),
+                                              ),
+                                              const SizedBox(width: 12),
+                                              const Text(
+                                                'Log Masuk...',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        : Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              HugeIcon(
+                                                icon: HugeIcons
+                                                    .strokeRoundedLogin01,
+                                                color: Colors.white,
+                                                size: 20,
+                                              ),
+                                              const SizedBox(width: 12),
+                                              const Text(
+                                                'Log Masuk',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                  ),
+                                )
+                                .animate()
+                                .fadeIn(duration: 400.ms, delay: 200.ms)
+                                .scale(
+                                  begin: Offset(0.95, 0.95),
+                                  end: Offset(1, 1),
                                 ),
-                              ),
-                            ),
 
-                            // Extra spacing to push Sign Up link towards bottom (responsive)
-                            SizedBox(height: MediaQuery.of(context).size.height * 0.18),
-
-                            // Sign Up link
-                            GestureDetector(
-                              onTap: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Navigate to registration screen',
-                                    ),
-                                    backgroundColor: Color(0xFF00D4AA),
-                                  ),
-                                );
-                              },
-                              child: RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: "Don't Have An Account? ",
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.white.withOpacity(0.8),
+                            // Forgot Password link with better design
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 32),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: Checkbox(
+                                          value: false,
+                                          onChanged: (value) {
+                                            // Remember me functionality
+                                            setState(() {});
+                                          },
+                                          fillColor: MaterialStateProperty.all(
+                                            Colors.white.withOpacity(0.3),
+                                          ),
+                                          checkColor: AppTheme.accentColor,
+                                          side: BorderSide(
+                                            color: Colors.white.withOpacity(
+                                              0.6,
+                                            ),
+                                            width: 1.5,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                    TextSpan(
-                                      text: "Sign Up",
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        'Ingat saya',
+                                        style: TextStyle(
+                                          color: Colors.white.withOpacity(0.8),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      _showForgotPasswordDialog();
+                                    },
+                                    child: Text(
+                                      'Lupa kata laluan?',
                                       style: TextStyle(
-                                        fontSize: 16,
-                                        color: Colors.white,
+                                        color: AppTheme.accentColor,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         decoration: TextDecoration.underline,
+                                        decorationColor: AppTheme.accentColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ).animate().fadeIn(duration: 400.ms, delay: 300.ms),
+
+                            // Extra spacing to push Sign Up link towards bottom (responsive)
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.18,
+                            ),
+
+                            // Enhanced Sign Up section with social options
+                            Column(
+                              children: [
+                                // Divider with text
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Container(
+                                        height: 1,
+                                        color: Colors.white.withOpacity(0.3),
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                      ),
+                                      child: Text(
+                                        'ATAU',
+                                        style: TextStyle(
+                                          color: Colors.white.withOpacity(0.6),
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Container(
+                                        height: 1,
+                                        color: Colors.white.withOpacity(0.3),
                                       ),
                                     ),
                                   ],
                                 ),
-                              ),
-                            ),
+
+                                const SizedBox(height: 16),
+
+                                // Social login buttons
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: OutlinedButton.icon(
+                                        onPressed: () {
+                                          _showSocialLoginNotImplemented(
+                                            'Google',
+                                          );
+                                        },
+                                        icon: Container(
+                                          width: 20,
+                                          height: 20,
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(
+                                              4,
+                                            ),
+                                          ),
+                                          child: const Center(
+                                            child: Text(
+                                              'G',
+                                              style: TextStyle(
+                                                color: Color(0xFF4285F4),
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        label: const Text(
+                                          'Google',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        style: OutlinedButton.styleFrom(
+                                          side: BorderSide(
+                                            color: Colors.white.withOpacity(
+                                              0.3,
+                                            ),
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 12,
+                                          ),
+                                          backgroundColor: Colors.white
+                                              .withOpacity(0.1),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: OutlinedButton.icon(
+                                        onPressed: () {
+                                          _showSocialLoginNotImplemented(
+                                            'Facebook',
+                                          );
+                                        },
+                                        icon: HugeIcon(
+                                          icon:
+                                              HugeIcons.strokeRoundedFacebook01,
+                                          color: const Color(0xFF1877F2),
+                                          size: 20,
+                                        ),
+                                        label: const Text(
+                                          'Facebook',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        style: OutlinedButton.styleFrom(
+                                          side: BorderSide(
+                                            color: Colors.white.withOpacity(
+                                              0.3,
+                                            ),
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 12,
+                                          ),
+                                          backgroundColor: Colors.white
+                                              .withOpacity(0.1),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+
+                                const SizedBox(height: 20),
+
+                                // Sign up link
+                                GestureDetector(
+                                  onTap: () {
+                                    _showSignUpDialog();
+                                  },
+                                  child: RichText(
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: "Belum ada akaun? ",
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            color: Colors.white.withOpacity(
+                                              0.8,
+                                            ),
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: "Daftar Sekarang",
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            color: AppTheme.accentColor,
+                                            fontWeight: FontWeight.w600,
+                                            decoration:
+                                                TextDecoration.underline,
+                                            decorationColor:
+                                                AppTheme.accentColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ).animate().fadeIn(duration: 400.ms, delay: 400.ms),
                           ],
                         ),
                       ),

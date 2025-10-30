@@ -1,12 +1,14 @@
+import 'package:flutter/foundation.dart';
+
 class AppUser {
-  final String id;
+  final String id;           // public.users.id (for reference only)
   final String name;
   final String email;
   final String? password;
   final String role;
   final String? phone;
   final DateTime? createdAt;
-  final String? userId; // link to auth.users if present
+  final String? userId;       // auth.users.id (PRIMARY for foreign keys)
 
   AppUser({
     required this.id,
@@ -20,6 +22,15 @@ class AppUser {
   });
 
   factory AppUser.fromMap(Map<String, dynamic> map) {
+    // Debug mapping
+    debugPrint('=== USER MAP DEBUG ===');
+    debugPrint('Raw map keys: ${map.keys.toList()}');
+    debugPrint('ID (public): ${map['id']}');
+    debugPrint('User ID (auth): ${map['user_id']}');
+    debugPrint('Name: ${map['name']}');
+    debugPrint('Email: ${map['email']}');
+    debugPrint('======================');
+
     return AppUser(
       id: map['id'] as String,
       name: (map['name'] ?? '') as String,
@@ -46,4 +57,13 @@ class AppUser {
       'user_id': userId,
     };
   }
+
+  // Getter untuk mudah akses ke auth user ID (primary untuk foreign keys)
+  String get authUserId => userId ?? id;
+
+  // Helper untuk semak sama ada auth user ID ada
+  bool get hasAuthUserId => userId != null && userId!.isNotEmpty;
+
+  @override
+  String toString() => 'AppUser(id: $id, userId: $userId, name: $name, email: $email, role: $role)';
 }

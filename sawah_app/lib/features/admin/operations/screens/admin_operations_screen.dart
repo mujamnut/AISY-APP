@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 import '../data/inventory_repository.dart';
 import '../data/tasks_repository.dart';
+import '../../../../core/utils/logger.dart';
+import '../../../../presentation/widgets/analytics_dashboard.dart';
+import '../../../../presentation/widgets/field_map_integration.dart';
+import '../../../../presentation/widgets/realtime_task_demo.dart';
 
 class AdminOperationsScreen extends StatefulWidget {
   const AdminOperationsScreen({Key? key}) : super(key: key);
@@ -98,7 +103,7 @@ class _CreateInventoryDialogState extends State<_CreateInventoryDialog> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                value: _category,
+                initialValue: _category,
                 items: const [
                   DropdownMenuItem(value: 'Fertilizers', child: Text('Fertilizers')),
                   DropdownMenuItem(value: 'Pesticides', child: Text('Pesticides')),
@@ -192,10 +197,22 @@ class _AdminOperationsScreenState extends State<AdminOperationsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[50],
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: const Text(
+          'Operasi',
+          style: TextStyle(
+            color: Colors.black87,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        automaticallyImplyLeading: false,
+      ),
       body: Column(
         children: [
           Container(
-            margin: const EdgeInsets.all(16),
+            margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             decoration: BoxDecoration(
               color: Colors.green[50],
               borderRadius: BorderRadius.circular(16),
@@ -215,6 +232,9 @@ class _AdminOperationsScreenState extends State<AdminOperationsScreen> {
               ],
             ),
           ),
+
+          // Quick Actions Section
+          _buildQuickActionsSection(),
           Expanded(
             child: _tabIndex == 0 ? const _TasksTab() : _InventoryTab(key: _inventoryTabKey),
           ),
@@ -256,6 +276,109 @@ class _AdminOperationsScreenState extends State<AdminOperationsScreen> {
             const SnackBar(content: Text('Inventory item created successfully!')),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildQuickActionsSection() {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Quick Actions',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 12),
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 3,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 1.2,
+            children: [
+              _buildQuickActionCard(
+                'Analytics',
+                HugeIcons.strokeRoundedChartLine,
+                Colors.blue,
+                () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AnalyticsDashboard()),
+                ),
+              ),
+              _buildQuickActionCard(
+                'Map View',
+                HugeIcons.strokeRoundedMapLocation02,
+                Colors.green,
+                () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const FieldMapIntegration()),
+                ),
+              ),
+              _buildQuickActionCard(
+                'Live Tasks',
+                HugeIcons.strokeRoundedActivity01,
+                Colors.orange,
+                () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const RealtimeTaskDemo()),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActionCard(String title, dynamic icon, Color color, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: color.withValues(alpha: 0.3),
+            width: 1,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: color,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Center(
+                child: HugeIcon(
+                  icon: icon,
+                  color: Colors.white,
+                  size: 24,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -326,7 +449,7 @@ class _TasksTabState extends State<_TasksTab> {
         _isLoading = false;
       });
     } catch (e) {
-      print('Error loading tasks: $e');
+      Logger.error('Error loading tasks: $e', e);
       setState(() => _isLoading = false);
     }
   }
@@ -728,7 +851,7 @@ class _InventoryTabState extends State<_InventoryTab> {
         _isLoading = false;
       });
     } catch (e) {
-      print('Error loading inventory: $e');
+      Logger.error('Error loading inventory: $e', e);
       setState(() => _isLoading = false);
     }
   }
@@ -951,7 +1074,7 @@ class _InventoryItemCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
@@ -1127,7 +1250,7 @@ class _CreateTaskDialogState extends State<_CreateTaskDialog> {
         }
       });
     } catch (e) {
-      print('Error loading users: $e');
+      Logger.error('Error loading users: $e', e);
     }
   }
 
@@ -1219,7 +1342,7 @@ class _CreateTaskDialogState extends State<_CreateTaskDialog> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _selectedUserId,
+                initialValue: _selectedUserId,
                 decoration: const InputDecoration(
                   labelText: 'Assign To',
                   border: OutlineInputBorder(),
@@ -1242,7 +1365,7 @@ class _CreateTaskDialogState extends State<_CreateTaskDialog> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _selectedStatus,
+                initialValue: _selectedStatus,
                 decoration: const InputDecoration(
                   labelText: 'Status',
                   border: OutlineInputBorder(),

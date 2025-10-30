@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../admin/operations/data/tasks_repository.dart';
-import '../../../admin/field_management/data/lands_repository.dart';
+import '../../../../data/repositories/simplified_sawah_repository.dart';
 import '../../../../models/sawah.dart';
+import '../../../../core/models/simplified_sawah_model.dart';
 import '../models/task_item_data.dart';
 
 class TaskController extends ChangeNotifier {
   List<TaskItem> _tasks = [];
-  List<Sawah> _lands = [];
+  List<SimplifiedSawah> _lands = [];
   bool _isLoading = true;
   String? _userRole;
   String? _userId;
 
   List<TaskItem> get tasks => _tasks;
-  List<Sawah> get lands => _lands;
+  List<SimplifiedSawah> get lands => _lands;
   bool get isLoading => _isLoading;
   String? get userRole => _userRole;
   String? get userId => _userId;
@@ -53,7 +54,7 @@ class TaskController extends ChangeNotifier {
       }
 
       // Load all lands for reference
-      final lands = await LandsRepository.fetchAll();
+      final lands = await SimplifiedSawahRepository.getAll();
 
       _tasks = staffTasks;
       _lands = lands;
@@ -68,16 +69,13 @@ class TaskController extends ChangeNotifier {
     return _tasks.map((task) {
       final land = _lands.firstWhere(
         (land) => land.id == task.landId,
-        orElse: () => Sawah(
+        orElse: () => SimplifiedSawah(
           id: 'unknown',
-          nama: 'Unknown Land',
+          name: 'Unknown Land',
           createdAt: DateTime.now(),
-          luasHektar: 0.0,
-          lokasi: 'Unknown',
-          disewakan: false,
-          penyewa: null,
-          hargaSewa: 0.0,
-          userId: '',
+          areaHectares: 0.0,
+          latitude: 0.0,
+          longitude: 0.0,
         ),
       );
 

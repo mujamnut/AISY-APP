@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'screens/login_screen.dart';
-import 'services/supabase_service.dart';
+import 'data/datasources/supabase_datasource.dart';
+import 'core/config/env_config.dart';
+import 'core/theme/app_theme.dart';
 import 'features/client/home/screens/client_home_screen.dart';
 import 'features/staff/home/screens/staff_home_screen.dart';
-import 'features/admin/home/screens/admin_home_screen.dart';
+import 'presentation/admin/admin_main_screen.dart';
 
 const bool forceLogoutOnStart = true; // elak auto-login selepas restart
 
@@ -11,19 +14,27 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   try {
-    await SupabaseService.initialize();
+    // Load environment variables
+    await EnvConfig.load();
+
+    // Initialize Supabase
+    await SupabaseDatasource.initialize();
+
     if (forceLogoutOnStart) {
       try {
-        await SupabaseService.signOut();
-        // pastikan session lama dibersihkan pada permulaan
+        await SupabaseDatasource.signOut();
       } catch (_) {}
     }
-    print('Supabase initialized successfully');
+    print('App initialized successfully');
   } catch (e) {
-    print('Error initializing Supabase: $e');
+    print('Error initializing app: $e');
   }
 
-  runApp(const MyApp());
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -32,17 +43,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Bendang App',
+      title: 'Sawah App',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
-        useMaterial3: true,
-        inputDecorationTheme: const InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(),
-        ),
-      ),
+      theme: AppTheme.lightTheme, // Use new Shadcn theme
       home: const AuthWrapper(),
     );
   }
@@ -69,10 +72,10 @@ class _AuthWrapperState extends State<AuthWrapper> {
   Future<void> _checkAuthStatus() async {
     try {
       // Check if user is already logged in with valid session
-      final isAuthenticated = SupabaseService.isAuthenticated;
+      final isAuthenticated = SupabaseDatasource.isAuthenticated;
 
       if (isAuthenticated) {
-        final currentUser = SupabaseService.currentUser;
+        final currentUser = SupabaseDatasource.currentUser;
         print('User already logged in: ${currentUser?.email}');
 
         // Tentukan peranan user menggunakan kaedah unified
@@ -84,7 +87,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
             // Tambah delay khusus untuk admin role detection
             await Future.delayed(const Duration(milliseconds: 500));
             
-            final detected = await SupabaseService.getUserRole(currentUser);
+            final detected = await SupabaseDatasource.getUserRole(currentUser);
             print('Detected role: $detected');
 
             if (detected != null && detected.isNotEmpty) {
@@ -95,7 +98,7 @@ class _AuthWrapperState extends State<AuthWrapper> {
               // Tambah retry untuk fallback
               for (int i = 0; i < 3; i++) {
                 try {
-                  final profile = await SupabaseService.fetchUserProfile(
+                  final profile = await SupabaseDatasource.fetchUserProfile(
                     currentUser.id,
                     email: currentUser.email ?? '',
                   );
@@ -126,12 +129,10 @@ class _AuthWrapperState extends State<AuthWrapper> {
         try {
           homeWidget = switch (role) {
             'staff' => const StaffHomeScreen(),
-            'admin' => const AdminHomeScreen(),
+            'admin' => const AdminMainScreen(),
             _ => const ClientHomeScreen(),
           };
-          print('Home widget created successfully for role: $role');
         } catch (e) {
-          print('Error creating home widget for role $role: $e');
           homeWidget = const ClientHomeScreen(); // fallback
         }
 
@@ -141,14 +142,12 @@ class _AuthWrapperState extends State<AuthWrapper> {
           _isLoading = false;
         });
       } else {
-        print('No user logged in or session expired');
         setState(() {
           _isAuthenticated = false;
           _isLoading = false;
         });
       }
     } catch (e) {
-      print('Error checking auth status: $e');
       setState(() {
         _isAuthenticated = false;
         _isLoading = false;
@@ -207,14 +206,14 @@ class _AuthWrapperState extends State<AuthWrapper> {
               ElevatedButton(
                 onPressed: () async {
                   try {
-                    await SupabaseService.signOut();
+                    await SupabaseDatasource.signOut();
                     // ignore: use_build_context_synchronously
                     Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(builder: (_) => const LoginScreen()),
                       (route) => false,
                     );
                   } catch (e) {
-                    print('Error signing out: $e');
+                    // Error handled
                   }
                 },
                 child: const Text('Sign Out'),

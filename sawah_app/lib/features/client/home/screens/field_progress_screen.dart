@@ -1,27 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import '../../../../models/sawah.dart';
+import '../../../../core/models/simplified_sawah_model.dart';
 import '../../../admin/operations/data/tasks_repository.dart';
 
 class FieldProgressScreen extends StatelessWidget {
-  final Sawah sawah;
+  final SimplifiedSawah sawah;
   final List<TaskItem> tasks;
 
   const FieldProgressScreen({
-    Key? key,
+    super.key,
     required this.sawah,
     required this.tasks,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     final List<_ProgressStep> steps = _generateProgressSteps(tasks);
-    final _ProgressStep? nextTask = steps.firstWhere(
+    final _ProgressStep nextTask = steps.firstWhere(
       (s) => !s.completed,
       orElse: () => steps.last,
     );
-    final LatLng center = _parseLatLng(sawah.lokasi);
+    final LatLng center = _parseLatLng(sawah.lokasi ?? '');
 
     return Scaffold(
       appBar: AppBar(
@@ -51,7 +51,6 @@ class FieldProgressScreen extends StatelessWidget {
                           builder: (ctx) => FieldInfoDialog(sawah: sawah),
                         );
                       },
-                      child: const Text('View Detail'),
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.green[800],
                         side: const BorderSide(color: Colors.green),
@@ -59,6 +58,7 @@ class FieldProgressScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
+                      child: const Text('View Detail'),
                     ),
                   ],
                 ),
@@ -72,8 +72,9 @@ class FieldProgressScreen extends StatelessWidget {
                     options: MapOptions(
                       initialCenter: center,
                       initialZoom: 15,
-                      interactiveFlags:
-                          InteractiveFlag.pinchZoom | InteractiveFlag.drag,
+                      interactionOptions: const InteractionOptions(
+                        flags: InteractiveFlag.pinchZoom | InteractiveFlag.drag,
+                      ),
                     ),
                     children: [
                       TileLayer(
@@ -254,7 +255,7 @@ class _ProgressStepWidget extends StatelessWidget {
 }
 
 class FieldInfoDialog extends StatelessWidget {
-  final Sawah sawah;
+  final SimplifiedSawah sawah;
   const FieldInfoDialog({super.key, required this.sawah});
 
   @override
@@ -273,7 +274,7 @@ class FieldInfoDialog extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             _infoRow('Field Name', sawah.nama),
-            _infoRow('Location', sawah.lokasi),
+            _infoRow('Location', sawah.lokasi ?? 'Unknown'),
             _infoRow('Size', '${sawah.luasHektar} acres'),
             _infoRow('Lot Number', sawah.id),
             _infoRow('Area', '${sawah.luasHektar} acres'),

@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:sawah_app/services/repositories.dart';
 import 'package:sawah_app/services/supabase_service.dart';
-import 'package:sawah_app/models/sawah.dart';
+import '../../../../core/models/simplified_sawah_model.dart';
 import 'package:sawah_app/models/task.dart';
-import 'package:sawah_app/screens/login_screen.dart';
-import 'package:sawah_app/features/admin/field_management/data/lands_repository.dart';
+import 'package:sawah_app/data/repositories/simplified_sawah_repository.dart';
 import '../../gallery/screens/gallery_screen.dart';
 import '../../shop/screens/shop_screen.dart';
 import '../../history/screens/history_screen.dart';
@@ -12,7 +11,6 @@ import '../../profile/screens/profile_screen.dart';
 import 'field_progress_screen.dart';
 import '../../../admin/operations/data/tasks_repository.dart' as admin_tasks;
 import 'notification_screen.dart';
-import 'help_support_screen.dart';
 
 class ClientHomeScreen extends StatefulWidget {
   const ClientHomeScreen({super.key});
@@ -28,7 +26,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
 
   bool _isLoading = true;
   String? _loadError;
-  List<Sawah> _mySawah = const [];
+  List<SimplifiedSawah> _mySawah = const [];
   List<TaskModel> _myUpcomingTasks = const [];
 
   // Screens will be built dynamically in build() so Home tab can receive data
@@ -67,14 +65,14 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
       });
       final results = await Future.wait([
         // Ambil dari lands dan tapis ikut user_id
-        LandsRepository.fetchAll(),
+        SimplifiedSawahRepository.getAll(),
         _tasksRepository.upcomingForUser(userId),
       ]);
 
       // Tapis mengikut user pemilik
-      final List<Sawah> allLands = results[0] as List<Sawah>;
-      final List<Sawah> ownedLands = allLands
-          .where((s) => s.userId == userId)
+      final List<SimplifiedSawah> allLands = results[0] as List<SimplifiedSawah>;
+      final List<SimplifiedSawah> ownedLands = allLands
+          .where((s) => s.ownerId == userId)
           .toList();
 
       setState(() {
@@ -118,7 +116,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, -1),
@@ -156,7 +154,7 @@ class _ClientHomeScreenState extends State<ClientHomeScreen> {
 class HomeContent extends StatefulWidget {
   final bool isLoading;
   final String? loadError;
-  final List<Sawah> sawah;
+  final List<SimplifiedSawah> sawah;
   final List<TaskModel> tasks;
 
   const HomeContent({
@@ -211,7 +209,7 @@ class _HomeContentState extends State<HomeContent> {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, 1),
@@ -313,7 +311,7 @@ class _HomeContentState extends State<HomeContent> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, 1),
@@ -341,7 +339,7 @@ class _HomeContentState extends State<HomeContent> {
   }
 
   Widget _buildMyPlotsSection() {
-    final List<Sawah> plots = widget.sawah;
+    final List<SimplifiedSawah> plots = widget.sawah;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -388,13 +386,15 @@ class _HomeContentState extends State<HomeContent> {
     );
   }
 
-  Widget _buildPlotCardFromModel(Sawah plot) {
+  Widget _buildPlotCardFromModel(SimplifiedSawah plot) {
     final Color placeholderColor = Colors.green[100]!;
     return GestureDetector(
       onTap: () async {
+        if (!mounted) return;
+        final navigator = Navigator.of(context);
         final allTasks = await admin_tasks.TasksRepository.fetchAll();
         final plotTasks = allTasks.where((t) => t.landId == plot.id).toList();
-        Navigator.of(context).push(
+        navigator.push(
           MaterialPageRoute(
             builder: (_) => FieldProgressScreen(sawah: plot, tasks: plotTasks),
           ),
@@ -406,7 +406,7 @@ class _HomeContentState extends State<HomeContent> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.1),
+              color: Colors.grey.withValues(alpha: 0.1),
               spreadRadius: 1,
               blurRadius: 3,
               offset: const Offset(0, 1),
@@ -532,7 +532,7 @@ class _HomeContentState extends State<HomeContent> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             spreadRadius: 1,
             blurRadius: 3,
             offset: const Offset(0, 1),
@@ -544,7 +544,7 @@ class _HomeContentState extends State<HomeContent> {
           Container(
             padding: const EdgeInsets.all(8.0),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: color, size: 20),
@@ -573,7 +573,7 @@ class _HomeContentState extends State<HomeContent> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.1),
+              color: Colors.orange.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(

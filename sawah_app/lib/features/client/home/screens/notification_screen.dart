@@ -37,16 +37,16 @@ class _NotificationScreenState extends State<NotificationScreen> {
         _loadError = null;
       });
       
-      print('DEBUG: Loading notifications for user ID: ${currentUser.id}');
+      debugPrint('DEBUG: Loading notifications for user ID: ${currentUser.id}');
       final notifications = await _notificationRepository.listByReceiver(currentUser.id);
-      print('DEBUG: Found ${notifications.length} notifications');
+      debugPrint('DEBUG: Found ${notifications.length} notifications');
       
       setState(() {
         _notifications = notifications;
         _isLoading = false;
       });
     } catch (e) {
-      print('DEBUG: Error loading notifications: $e');
+      debugPrint('DEBUG: Error loading notifications: $e');
       setState(() {
         _loadError = e.toString();
         _isLoading = false;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../services/supabase_service.dart';
+import '../../../../core/utils/logger.dart';
 
 class TaskItem {
   final String id;
@@ -38,7 +39,7 @@ class TasksRepository {
           .maybeSingle();
       return result != null;
     } catch (e) {
-      print('Error checking if user exists: $e');
+      Logger.error('Error checking if user exists: $e', e);
       return false;
     }
   }
@@ -72,10 +73,10 @@ class TasksRepository {
         'created_at': DateTime.now().toIso8601String(),
       });
 
-      print('Task created successfully');
+      Logger.success('Task created successfully');
       return true;
     } catch (e) {
-      print('Error creating task: $e');
+      Logger.error('Error creating task: $e', e);
       return false;
     }
   }

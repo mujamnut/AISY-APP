@@ -18,9 +18,8 @@ class BaseRepository {
 }
 
 // New: LandsRepository for public.lands table (preferred source)
-// Removed duplicate LandsRepository. Use
-// package:sawah_app/features/admin/field_management/data/lands_repository.dart
-// instead.
+// Use SimplifiedSawahRepository instead:
+// package:sawah_app/data/repositories/simplified_sawah_repository.dart
 
 class SawahRepository extends BaseRepository {
   Future<List<Sawah>> listByUser(String userId) async {
