@@ -54,7 +54,7 @@ class LandRepositoryImpl implements LandRepository {
           .order('created_at', ascending: false);
 
       print('REPO: RPC response type: ${response.runtimeType}');
-      print('REPO: Total lands from RPC: ${response is List ? (response as List).length : "Not a list"}');
+      print('REPO: Total lands from RPC: ${response is List ? response.length : "Not a list"}');
 
       // Filter by owner_id in the app
       final allLands = (response as List)

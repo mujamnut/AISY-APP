@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../admin/operations/data/tasks_repository.dart';
+import '../../../../data/repositories/tasks_repository.dart';
 
 class CreateTaskDialog extends StatefulWidget {
   final VoidCallback onTaskCreated;

@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../domain/entities/enhanced_field_task_entity.dart';
-import '../../domain/failures/failure.dart';
+import '../../core/errors/failures.dart';
 import '../extensions/enhanced_field_task_entity_extension.dart';
 import 'dart:developer' as developer;
 
@@ -44,7 +44,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error checking task dependencies for $taskId: $e');
-      return Left(ServerFailure('Gagal menyemak dependencies task: $e'));
+      return Left(ServerFailure(message: 'Gagal menyemak dependencies task: $e'));
     }
   }
 
@@ -70,7 +70,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error getting dependent tasks for $taskId: $e');
-      return Left(ServerFailure('Gagal mendapatkan task bergantung: $e'));
+      return Left(ServerFailure(message: 'Gagal mendapatkan task bergantung: $e'));
     }
   }
 
@@ -98,10 +98,10 @@ class TaskDependencyService {
         final canStartResult = await canStartTask(task.id);
 
         if (canStartResult.isRight() && canStartResult.fold((l) => false, (r) => r)) {
-          // Update task status to pending if it was on hold
+          // Update task status to assigned if it was on hold
           if (task.status == TaskStatus.onHold) {
-            await _updateTaskStatus(task.id, TaskStatus.pending);
-            final updatedTask = task.copy.copyWith(status: TaskStatus.pending);
+            await _updateTaskStatus(task.id, TaskStatus.assigned);
+            final updatedTask = task.copy.copyWith(status: TaskStatus.assigned);
             updatedTasks.add(updatedTask);
           }
         }
@@ -112,7 +112,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error triggering dependent tasks: $e');
-      return Left(ServerFailure('Gagal mencetuskan task bergantung: $e'));
+      return Left(ServerFailure(message: 'Gagal mencetuskan task bergantung: $e'));
     }
   }
 
@@ -153,7 +153,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error updating task sequences: $e');
-      return Left(ServerFailure('Gagal mengemas kini urutan task: $e'));
+      return Left(ServerFailure(message: 'Gagal mengemas kini urutan task: $e'));
     }
   }
 
@@ -185,7 +185,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error creating dependency chain: $e');
-      return Left(ServerFailure('Gagal mencipta rantaian dependencies: $e'));
+      return Left(ServerFailure(message: 'Gagal mencipta rantaian dependencies: $e'));
     }
   }
 
@@ -196,7 +196,7 @@ class TaskDependencyService {
       final visited = <String>{};
       final recursionStack = <String>{};
 
-      bool hasCycle(String taskId) {
+      Future<bool> hasCycle(String taskId) async {
         if (recursionStack.contains(taskId)) {
           return true; // Circular dependency found
         }
@@ -210,8 +210,8 @@ class TaskDependencyService {
 
         // Check dependencies of current task
         for (final otherTaskId in taskIds) {
-          if (_isDependentOn(otherTaskId, taskId)) {
-            if (hasCycle(otherTaskId)) {
+          if (await _isDependentOn(otherTaskId, taskId)) {
+            if (await hasCycle(otherTaskId)) {
               return true;
             }
           }
@@ -222,7 +222,7 @@ class TaskDependencyService {
       }
 
       for (final taskId in taskIds) {
-        if (hasCycle(taskId)) {
+        if (await hasCycle(taskId)) {
           return const Right(true); // Circular dependency detected
         }
       }
@@ -231,7 +231,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error checking circular dependencies: $e');
-      return Left(ServerFailure('Gagal menyemak dependencies circular: $e'));
+      return Left(ServerFailure(message: 'Gagal menyemak dependencies circular: $e'));
     }
   }
 
@@ -273,7 +273,7 @@ class TaskDependencyService {
 
     } catch (e) {
       developer.log('Error getting dependency tree for $taskId: $e');
-      return Left(ServerFailure('Gagal mendapatkan pokok dependencies: $e'));
+      return Left(ServerFailure(message: 'Gagal mendapatkan pokok dependencies: $e'));
     }
   }
 
@@ -298,7 +298,7 @@ class TaskDependencyService {
     await _supabaseClient
         .from('tasks')
         .update({
-          'status': status.toJson(),
+          'status': _taskStatusToDb(status),
           'updated_at': DateTime.now().toIso8601String(),
         })
         .eq('id', taskId);
@@ -311,7 +311,7 @@ class TaskDependencyService {
       templateId: data['template_id'],
       taskName: data['task_name'],
       taskDescription: data['task_description'],
-      status: TaskStatus.fromString(data['status']),
+      status: _taskStatusFromDb(data['status'] as String?),
       assignedTo: data['assigned_to'],
       createdDate: DateTime.parse(data['created_date']),
       dueDate: data['due_date'] != null ? DateTime.parse(data['due_date']) : null,
@@ -338,4 +338,53 @@ class TaskDependencyService {
       nextDueDate: data['next_due_date'] != null ? DateTime.parse(data['next_due_date']) : null,
     );
   }
+
+  // Local status mapping helpers to avoid enum method conflicts
+  TaskStatus _taskStatusFromDb(String? value) {
+    switch ((value ?? '').toLowerCase()) {
+      case 'draft':
+        return TaskStatus.draft;
+      case 'assigned':
+      case 'pending':
+        return TaskStatus.assigned;
+      case 'in_progress':
+      case 'inprogress':
+        return TaskStatus.inProgress;
+      case 'review':
+        return TaskStatus.review;
+      case 'completed':
+        return TaskStatus.completed;
+      case 'rejected':
+        return TaskStatus.rejected;
+      case 'cancelled':
+        return TaskStatus.cancelled;
+      case 'on_hold':
+      case 'onhold':
+        return TaskStatus.onHold;
+      default:
+        return TaskStatus.draft;
+    }
+  }
+
+  String _taskStatusToDb(TaskStatus status) {
+    switch (status) {
+      case TaskStatus.draft:
+        return 'draft';
+      case TaskStatus.assigned:
+        return 'assigned';
+      case TaskStatus.inProgress:
+        return 'in_progress';
+      case TaskStatus.review:
+        return 'review';
+      case TaskStatus.completed:
+        return 'completed';
+      case TaskStatus.rejected:
+        return 'rejected';
+      case TaskStatus.cancelled:
+        return 'cancelled';
+        case TaskStatus.onHold:
+          return 'on_hold';
+      }
+  }
 }
+

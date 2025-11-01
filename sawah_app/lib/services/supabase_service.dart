@@ -1,10 +1,11 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config/supabase_config.dart';
+import '../core/utils/logger.dart';
 
 class SupabaseService {
   static Future<void> initialize() async {
     try {
-      print('Checking internet connectivity...');
+      Logger.info('Checking internet connectivity...');
 
       // Add retry mechanism
       int maxRetries = 3;
@@ -12,31 +13,31 @@ class SupabaseService {
 
       while (currentRetry < maxRetries) {
         try {
-          print(
-            'Attempting to initialize Supabase (attempt ${currentRetry + 1}/$maxRetries)',
-          );
-          print('Using URL: ${SupabaseConfig.url}');
+          Logger.info('Attempting to initialize Supabase (attempt ${currentRetry + 1}/$maxRetries)');
+          Logger.info('Using URL: ${SupabaseConfig.url}');
 
           await Supabase.initialize(
             url: SupabaseConfig.url,
             anonKey: SupabaseConfig.anonKey,
             debug: true,
             storageOptions: const StorageClientOptions(retryAttempts: 3),
+            authOptions: const FlutterAuthClientOptions(
+              autoRefreshToken: true,
+            ),
           );
-          print('Supabase initialization successful');
+          Logger.success('Supabase initialization successful');
           return;
         } catch (e) {
           currentRetry++;
           if (currentRetry >= maxRetries) {
             rethrow;
           }
-          print('Retry $currentRetry of $maxRetries after error: $e');
+          Logger.warning('Retry $currentRetry of $maxRetries after error: $e');
           await Future.delayed(Duration(seconds: 2 * currentRetry));
         }
       }
     } catch (e, stackTrace) {
-      print('Error initializing Supabase: $e');
-      print('Stack trace: $stackTrace');
+      Logger.error('Error initializing Supabase: $e', stackTrace);
       rethrow;
     }
   }
@@ -48,33 +49,36 @@ class SupabaseService {
     required String password,
   }) async {
     try {
-      print('Attempting to sign in with email: $email');
+      Logger.info('Attempting to sign in with email: $email');
       final response = await client.auth.signInWithPassword(
         email: email,
         password: password,
       );
 
       if (response.user != null) {
-        print('Sign in successful. User ID: ${response.user!.id}');
-        print('Session expires at: ${response.session?.expiresAt}');
+        Logger.success('Sign in successful. User ID: ${response.user!.id}');
+        Logger.info('Session expires at: ${response.session?.expiresAt}');
       } else {
-        print('Sign in failed: No user returned');
+        Logger.warning('Sign in failed: No user returned');
       }
 
       return response;
     } catch (e) {
-      print('Sign in error: $e');
+      Logger.error('Sign in error: $e', e);
       rethrow;
     }
   }
 
-  // Pastikan baris wujud dalam public.users untuk user yang baru login
-  static Future<void> ensureUserRow(User user) async {
+  // DEPRECATED: use SupabaseDatasource.ensureUserRow instead
+  static Future<void> ensureUserRow_DEPRECATED(User user) async {
     try {
       final String? email = user.email;
       if (email == null || email.isEmpty) return;
+      // Deprecated: use SupabaseDatasource.ensureUserRow(user) instead. No-op here.
+      return;
 
       // Upsert berdasarkan email sebagai unique key
+      // ignore: dead_code
       await client.from('users').upsert({
         'id': user.id, // ✅ Primary key untuk users table
         'email': email,
@@ -85,17 +89,17 @@ class SupabaseService {
       }, onConflict: 'email');
     } catch (e) {
       // Jangan gagalkan login jika upsert gagal; hanya log
-      print('ensureUserRow warning: $e');
+      Logger.warning('ensureUserRow warning: $e');
     }
   }
 
   static Future<void> signOut() async {
     try {
-      print('Signing out user...');
+      Logger.info('Signing out user...');
       await client.auth.signOut();
-      print('Sign out successful');
+      Logger.success('Sign out successful');
     } catch (e) {
-      print('Sign out error: $e');
+      Logger.error('Sign out error: $e', e);
       rethrow;
     }
   }
@@ -120,7 +124,7 @@ class SupabaseService {
           expiresAt * 1000,
         );
         if (now.isBefore(expirationDate)) {
-          print('User is authenticated and session is valid');
+          Logger.info('User is authenticated and session is valid');
           return true;
         } else {
           print('Session expired, user needs to login again');
@@ -184,13 +188,13 @@ class SupabaseService {
 
   // Dapatkan role user daripada metadata auth terlebih dahulu, jika tiada cuba dari table users
   static Future<String?> getUserRole(User user) async {
-    print('Getting user role for: ${user.email}');
+    Logger.info('Getting user role for: ${user.email}');
     
     // 0) Cuba RPC jika wujud (lebih konsisten)
     try {
       final dynamic viaRpc = await client.rpc('get_user_role');
       if (viaRpc is String && viaRpc.trim().isNotEmpty) {
-        print('Role from RPC: $viaRpc');
+        Logger.info('Role from RPC: $viaRpc');
         return viaRpc.toLowerCase().trim();
       }
     } catch (_) {
@@ -201,7 +205,7 @@ class SupabaseService {
     try {
       final dynamic metaRole = user.userMetadata?['role'];
       if (metaRole is String && metaRole.trim().isNotEmpty) {
-        print('Role from userMetadata: $metaRole');
+        Logger.info('Role from userMetadata: $metaRole');
         return metaRole.toLowerCase().trim();
       }
     } catch (_) {
@@ -212,7 +216,7 @@ class SupabaseService {
       // Sesetengah projek simpan role di app_metadata
       final dynamic appMetaRole = user.appMetadata['role'];
       if (appMetaRole is String && appMetaRole.trim().isNotEmpty) {
-        print('Role from appMetadata: $appMetaRole');
+        Logger.info('Role from appMetadata: $appMetaRole');
         return appMetaRole.toLowerCase().trim();
       }
 
@@ -221,7 +225,7 @@ class SupabaseService {
       if (rolesList is List && rolesList.isNotEmpty) {
         final dynamic firstRole = rolesList.first;
         if (firstRole is String && firstRole.trim().isNotEmpty) {
-          print('Role from roles list: $firstRole');
+          Logger.info('Role from roles list: $firstRole');
           return firstRole.toLowerCase().trim();
         }
       }
@@ -230,7 +234,7 @@ class SupabaseService {
       if (claims is Map && claims['role'] is String) {
         final String role = (claims['role'] as String).trim();
         if (role.isNotEmpty) {
-          print('Role from claims: $role');
+          Logger.info('Role from claims: $role');
           return role.toLowerCase();
         }
       }
@@ -241,13 +245,13 @@ class SupabaseService {
     // 2) Cuba dari jadual users (role/user_type) dengan retry mechanism
     for (int attempt = 1; attempt <= 3; attempt++) {
       try {
-        print('Fetching role from database (attempt $attempt)...');
+        Logger.info('Fetching role from database (attempt $attempt)...');
         final profile = await fetchUserProfile(user.id, email: user.email ?? '');
-        print('Profile data: $profile');
+        Logger.debug('Profile data: $profile');
         
         final dynamic dbRole = profile?['role'] ?? profile?['user_type'];
         if (dbRole is String && dbRole.trim().isNotEmpty) {
-          print('Role from database: $dbRole');
+          Logger.info('Role from database: $dbRole');
           return dbRole.toLowerCase().trim();
         }
         
@@ -256,14 +260,14 @@ class SupabaseService {
           await Future.delayed(Duration(milliseconds: 200 * attempt));
         }
       } catch (e) {
-        print('Database role fetch attempt $attempt failed: $e');
+        Logger.warning('Database role fetch attempt $attempt failed: $e');
         if (attempt < 3) {
           await Future.delayed(Duration(milliseconds: 200 * attempt));
         }
       }
     }
     
-    print('No role found for user: ${user.email}');
+    Logger.warning('No role found for user: ${user.email}');
     return null;
   }
 }

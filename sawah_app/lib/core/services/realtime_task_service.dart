@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:hugeicons/hugeicons.dart';
 import '../services/notification_service.dart';
-import '../theme/app_theme.dart';
 import '../../domain/entities/enhanced_field_task_entity.dart';
 import '../../domain/entities/field_growth_stage_entity.dart';
-import '../../domain/entities/land_entity.dart';
-import '../../core/services/field_task_service.dart';
+// Removed unused imports
 import 'dart:developer' as developer;
 
 /// Real-time service untuk menguruskan task updates dan synchronization
@@ -64,20 +61,24 @@ class RealtimeTaskService {
 
   /// Handle task change events
   void _handleTaskChange(PostgresChangePayload payload) {
-    developer.log('Task change detected: ${payload.eventType} - ${payload.newRecord?['id']}');
-
-    final record = payload.newRecord;
-    if (record == null) return;
+    final newRecord = payload.newRecord;
+    final oldRecord = payload.oldRecord;
+    final logRecord = newRecord;
+    final logId = logRecord['id'];
+    developer.log('Task change detected: ${payload.eventType} - $logId');
 
     switch (payload.eventType) {
       case PostgresChangeEvent.insert:
-        _handleTaskCreated(record);
+        _handleTaskCreated(newRecord);
         break;
       case PostgresChangeEvent.update:
-        _handleTaskUpdated(record, payload.oldRecord);
+        _handleTaskUpdated(newRecord, oldRecord);
         break;
       case PostgresChangeEvent.delete:
-        _handleTaskDeleted(payload.oldRecord ?? {});
+        _handleTaskDeleted(oldRecord);
+        break;
+      default:
+        // Ignore other event types (e.g., all)
         break;
     }
 
@@ -159,8 +160,10 @@ class RealtimeTaskService {
           _notificationService.showTaskStartedNotification(newTask);
         }
         break;
-      case TaskStatus.overdue:
-        _notificationService.showOverdueTaskNotification(newTask);
+      default:
+        if (newTask.isOverdue) {
+          _notificationService.showOverdueTaskNotification(newTask);
+        }
         break;
     }
   }
@@ -170,7 +173,6 @@ class RealtimeTaskService {
     developer.log('Growth stage change detected: ${payload.eventType}');
 
     final record = payload.newRecord;
-    if (record == null) return;
 
     try {
       final stage = _mapToGrowthStage(record);
@@ -290,7 +292,7 @@ class RealtimeTaskService {
           .from('task_summary')
           .select();
 
-      final stats = response.first as Map<String, dynamic>;
+      final stats = response.first;
       return {
         'total': stats['total_tasks'] ?? 0,
         'pending': stats['pending_tasks'] ?? 0,
@@ -459,23 +461,29 @@ class RealtimeTaskService {
   }
 
   TaskStatus _parseTaskStatus(String? status) {
-    switch (status?.toLowerCase()) {
+    switch ((status ?? '').toLowerCase()) {
       case 'pending':
-        return TaskStatus.pending;
+        return TaskStatus.assigned; // map legacy 'pending' to domain 'assigned'
       case 'in_progress':
       case 'inprogress':
         return TaskStatus.inProgress;
       case 'completed':
         return TaskStatus.completed;
-      case 'overdue':
-        return TaskStatus.overdue;
       case 'cancelled':
         return TaskStatus.cancelled;
       case 'on_hold':
       case 'onhold':
         return TaskStatus.onHold;
+      case 'assigned':
+        return TaskStatus.assigned;
+      case 'draft':
+        return TaskStatus.draft;
+      case 'review':
+        return TaskStatus.review;
+      case 'rejected':
+        return TaskStatus.rejected;
       default:
-        return TaskStatus.pending;
+        return TaskStatus.draft;
     }
   }
 }

@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:hugeicons/hugeicons.dart';
-import '../data/inventory_repository.dart';
-import '../data/tasks_repository.dart';
+import '../../../../data/repositories/inventory_repository.dart';
+import '../../../../data/repositories/tasks_repository.dart';
 import '../../../../core/utils/logger.dart';
-import '../../../../presentation/widgets/analytics_dashboard.dart';
-import '../../../../presentation/widgets/field_map_integration.dart';
-import '../../../../presentation/widgets/realtime_task_demo.dart';
 
 class AdminOperationsScreen extends StatefulWidget {
   const AdminOperationsScreen({Key? key}) : super(key: key);
@@ -234,7 +230,7 @@ class _AdminOperationsScreenState extends State<AdminOperationsScreen> {
           ),
 
           // Quick Actions Section
-          _buildQuickActionsSection(),
+          
           Expanded(
             child: _tabIndex == 0 ? const _TasksTab() : _InventoryTab(key: _inventoryTabKey),
           ),
@@ -280,108 +276,6 @@ class _AdminOperationsScreenState extends State<AdminOperationsScreen> {
     );
   }
 
-  Widget _buildQuickActionsSection() {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Quick Actions',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 12),
-          GridView.count(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 3,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 1.2,
-            children: [
-              _buildQuickActionCard(
-                'Analytics',
-                HugeIcons.strokeRoundedChartLine,
-                Colors.blue,
-                () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const AnalyticsDashboard()),
-                ),
-              ),
-              _buildQuickActionCard(
-                'Map View',
-                HugeIcons.strokeRoundedMapLocation02,
-                Colors.green,
-                () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const FieldMapIntegration()),
-                ),
-              ),
-              _buildQuickActionCard(
-                'Live Tasks',
-                HugeIcons.strokeRoundedActivity01,
-                Colors.orange,
-                () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const RealtimeTaskDemo()),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickActionCard(String title, dynamic icon, Color color, VoidCallback onTap) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: color.withValues(alpha: 0.3),
-            width: 1,
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Center(
-                child: HugeIcon(
-                  icon: icon,
-                  color: Colors.white,
-                  size: 24,
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: color,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _TabButton extends StatelessWidget {
@@ -468,7 +362,11 @@ class _TasksTabState extends State<_TasksTab> {
             _selectedStatusFilter.toLowerCase(),
           );
 
-      return matchesSearch && matchesStatus;
+      final matchesType =
+          _selectedTypeFilter == 'All Types' ||
+          item.title.toLowerCase().contains(_selectedTypeFilter.toLowerCase());
+
+      return matchesSearch && matchesStatus && matchesType;
     }).toList();
   }
 
@@ -984,10 +882,10 @@ class _InventoryTabState extends State<_InventoryTab> {
                 child: _InventoryItemCard(
                   name: item.name,
                   category: item.category,
-                  description: item.description,
-                  quantity: item.quantity,
+                  description: item.description ?? '',
+                  quantity: item.quantity.toString(),
                   unit: item.unit,
-                  location: item.location,
+                  location: item.location ?? '',
                   status: item.status,
                   statusColor: item.statusColor,
                   statusIcon: item.statusIcon,
@@ -1435,3 +1333,9 @@ class _CreateTaskDialogState extends State<_CreateTaskDialog> {
     super.dispose();
   }
 }
+
+
+
+
+
+

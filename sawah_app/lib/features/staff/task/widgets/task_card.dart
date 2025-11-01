@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import '../models/task_item_data.dart';
 
 class TaskCard extends StatelessWidget {
-  const TaskCard({super.key, required this.data, this.supabaseStatus});
+  const TaskCard({super.key, required this.data, this.supabaseStatus, this.onAction, this.onAddLog});
 
   final TaskItemData data;
   final String? supabaseStatus;
+  final VoidCallback? onAction;
+  final VoidCallback? onAddLog;
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +23,8 @@ class TaskCard extends StatelessWidget {
       TaskStatus.completed => 'Completed',
     };
 
-    final String buttonLabel = switch (data.status) {
-      TaskStatus.pending => 'Start',
-      TaskStatus.inProgress => 'Continue',
-      TaskStatus.completed => 'View',
-    };
+    final bool isCompleted = data.status == TaskStatus.completed;
+    final String buttonLabel = isCompleted ? 'View' : 'Mark Done';
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -121,11 +120,9 @@ class TaskCard extends StatelessWidget {
                   child: SizedBox(
                     height: 36,
                     child: ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: onAction,
                       icon: Icon(
-                        data.status == TaskStatus.completed
-                            ? Icons.visibility
-                            : Icons.play_arrow_rounded,
+                        isCompleted ? Icons.visibility : Icons.check,
                       ),
                       label: Text(buttonLabel),
                       style: ElevatedButton.styleFrom(
@@ -139,6 +136,20 @@ class TaskCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(height: 8),
+                if (onAddLog != null)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      onPressed: onAddLog,
+                      icon: const Icon(Icons.note_add),
+                      label: const Text('Tambah Log'),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        minimumSize: const Size(0, 36),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import '../../core/errors/failures.dart';
+import '../../domain/failures/failure.dart';
 import '../../domain/entities/crop_task_template_entity.dart';
 import '../../domain/entities/task_entity.dart';
 import '../../domain/repositories/crop_task_template_repository.dart';
@@ -95,7 +95,7 @@ class AutoTaskService {
       final result = await _taskRepository.createTask(taskEntity);
 
       return result.fold(
-        (failure) => Left(failure),
+        (failure) => Left(ServerFailure(failure.message)),
         (savedEntity) {
           // Convert entity back to model with automation fields
           final taskModel = TaskModel(
@@ -706,3 +706,4 @@ class AutoTaskService {
     ];
   }
 }
+

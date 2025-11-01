@@ -11,6 +11,10 @@ class TaskEntity extends Equatable {
   final String status;
   final DateTime? dueDate;
   final DateTime createdAt;
+  final DateTime? doneAt;
+  final double? percentDone;
+  final bool requiresProof;
+  final String? proofUrl;
 
   const TaskEntity({
     required this.id,
@@ -21,6 +25,10 @@ class TaskEntity extends Equatable {
     required this.status,
     this.dueDate,
     required this.createdAt,
+    this.doneAt,
+    this.percentDone,
+    this.requiresProof = false,
+    this.proofUrl,
   });
 
   /// Check if task is pending
@@ -31,6 +39,23 @@ class TaskEntity extends Equatable {
 
   /// Check if task is completed
   bool get isCompleted => status.toLowerCase() == 'completed';
+
+  /// Check if completed today
+  bool get isCompletedToday {
+    if (!isCompleted || doneAt == null) return false;
+    final d = doneAt!;
+    final now = DateTime.now();
+    final start = DateTime(now.year, now.month, now.day);
+    final end = start.add(const Duration(days: 1));
+    return !d.isBefore(start) && d.isBefore(end);
+  }
+
+  /// Check if completed in last 7 days
+  bool get isCompletedThisWeek {
+    if (!isCompleted || doneAt == null) return false;
+    final d = doneAt!;
+    return d.isAfter(DateTime.now().subtract(const Duration(days: 7)));
+  }
 
   /// Check if task is cancelled
   bool get isCancelled => status.toLowerCase() == 'cancelled';
@@ -82,6 +107,10 @@ class TaskEntity extends Equatable {
         status,
         dueDate,
         createdAt,
+        doneAt,
+        percentDone,
+        requiresProof,
+        proofUrl,
       ];
 
   /// Copy with method
@@ -94,6 +123,10 @@ class TaskEntity extends Equatable {
     String? status,
     DateTime? dueDate,
     DateTime? createdAt,
+    DateTime? doneAt,
+    double? percentDone,
+    bool? requiresProof,
+    String? proofUrl,
   }) {
     return TaskEntity(
       id: id ?? this.id,
@@ -104,6 +137,10 @@ class TaskEntity extends Equatable {
       status: status ?? this.status,
       dueDate: dueDate ?? this.dueDate,
       createdAt: createdAt ?? this.createdAt,
+      doneAt: doneAt ?? this.doneAt,
+      percentDone: percentDone ?? this.percentDone,
+      requiresProof: requiresProof ?? this.requiresProof,
+      proofUrl: proofUrl ?? this.proofUrl,
     );
   }
 }

@@ -3,16 +3,18 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'dart:ui';
 import '../services/supabase_service.dart';
+import '../data/datasources/supabase_datasource.dart';
 import '../features/client/home/screens/client_home_screen.dart';
 import '../features/staff/home/screens/staff_home_screen.dart';
-import '../presentation/admin/admin_main_screen.dart';
+import '../features/admin/admin_main_screen.dart';
 import '../core/theme/app_theme.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  _LoginScreenState createState() => _LoginScreenState();
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
@@ -21,8 +23,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
   bool _obscurePassword = true;
-  bool _emailFocused = false;
-  bool _passwordFocused = false;
+  bool _emailFocused = false; // kept for compatibility, effect disabled
+  bool _passwordFocused = false; // kept for compatibility, effect disabled
   String? _emailError;
   String? _passwordError;
 
@@ -145,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 decoration: BoxDecoration(
                   color: index < strength
                       ? color
-                      : Colors.white.withOpacity(0.2),
+                      : Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -234,9 +236,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(color: AppTheme.borderColor),
                 ),
+                // Remove accent focus ring: keep same border as enabled
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: AppTheme.accentColor),
+                  borderSide: const BorderSide(color: AppTheme.borderColor),
                 ),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -366,7 +369,7 @@ class _LoginScreenState extends State<LoginScreen> {
           if (userId != null) {
             final user = response.user!;
             // Pastikan baris users wujud untuk email ini (idempotent)
-            await SupabaseService.ensureUserRow(user);
+            await SupabaseDatasource.ensureUserRow(user);
             final String? role = await SupabaseService.getUserRole(user);
 
             if (role == 'client') {
@@ -449,7 +452,19 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final baseTheme = Theme.of(context);
+    return Theme(
+      data: baseTheme.copyWith(
+        inputDecorationTheme: baseTheme.inputDecorationTheme.copyWith(
+          // Neutralize any global focused outline color
+          focusedBorder: InputBorder.none,
+          enabledBorder: baseTheme.inputDecorationTheme.enabledBorder,
+          errorBorder: baseTheme.inputDecorationTheme.errorBorder,
+          focusedErrorBorder: InputBorder.none,
+          fillColor: baseTheme.inputDecorationTheme.fillColor,
+        ),
+      ),
+      child: Scaffold(
       body: Container(
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
@@ -469,8 +484,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.black.withOpacity(0.25),
-                      Colors.black.withOpacity(0.45),
+                      Colors.black.withValues(alpha: 0.35),
+                      Colors.black.withValues(alpha: 0.60),
                     ],
                   ),
                 ),
@@ -518,7 +533,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             'Smart Farming, Global Connection',
                             style: TextStyle(
                               fontSize: 16,
-                              color: Colors.white.withOpacity(0.9),
+                              color: Colors.white.withValues(alpha: 0.9),
                               fontWeight: FontWeight.w300,
                             ),
                           ),
@@ -548,24 +563,20 @@ class _LoginScreenState extends State<LoginScreen> {
                                           milliseconds: 200,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: Colors.black.withOpacity(0.3),
+                                          color: Colors.transparent,
                                           borderRadius: BorderRadius.circular(
                                             16,
                                           ),
                                           border: Border.all(
-                                            color: _emailFocused
-                                                ? AppTheme.accentColor
-                                                      .withOpacity(0.8)
-                                                : _emailError != null
-                                                ? Colors.red.withOpacity(0.8)
-                                                : Colors.white.withOpacity(0.5),
-                                            width: _emailFocused ? 2 : 1,
+                                            // Transparent style; slightly stronger default border for contrast
+                                            color: _emailError != null
+                                                ? Colors.red.withValues(alpha: 0.8)
+                                                : Colors.white.withValues(alpha: 0.6),
+                                            width: 1,
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(
-                                                0.1,
-                                              ),
+                                              color: Colors.black.withValues(alpha: 0.1),
                                               blurRadius: 8,
                                               offset: const Offset(0, 2),
                                             ),
@@ -574,27 +585,30 @@ class _LoginScreenState extends State<LoginScreen> {
                                         child: TextFormField(
                                           controller: _emailController,
                                           style: const TextStyle(
-                                            color: AppTheme.textPrimaryColor,
+                                            color: Colors.white,
                                             fontSize: 16,
                                             fontWeight: FontWeight.w500,
                                           ),
                                           decoration: InputDecoration(
                                             hintText: 'Alamat Email',
                                             hintStyle: const TextStyle(
-                                              color: AppTheme.textSecondaryColor,
+                                              color: Colors.white70,
                                               fontSize: 16,
                                             ),
+                                            filled: true,
+                                            fillColor: Colors.transparent,
+                                            enabledBorder: InputBorder.none,
+                                            focusedBorder: InputBorder.none,
+                                            errorBorder: InputBorder.none,
+                                            focusedErrorBorder: InputBorder.none,
                                             prefixIcon: Padding(
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                     horizontal: 16,
                                                   ),
                                               child: HugeIcon(
-                                                icon: HugeIcons
-                                                    .strokeRoundedMail01,
-                                                color: _emailFocused
-                                                    ? AppTheme.accentColor
-                                                    : AppTheme.textPrimaryColor,
+                                                icon: HugeIcons.strokeRoundedMail01,
+                                                color: Colors.white,
                                                 size: 20,
                                               ),
                                             ),
@@ -643,24 +657,20 @@ class _LoginScreenState extends State<LoginScreen> {
                                           milliseconds: 200,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: Colors.black.withOpacity(0.3),
+                                          color: Colors.transparent,
                                           borderRadius: BorderRadius.circular(
                                             16,
                                           ),
                                           border: Border.all(
-                                            color: _passwordFocused
-                                                ? AppTheme.accentColor
-                                                      .withOpacity(0.8)
-                                                : _passwordError != null
-                                                ? Colors.red.withOpacity(0.8)
-                                                : Colors.white.withOpacity(0.5),
-                                            width: _passwordFocused ? 2 : 1,
+                                            // Transparent style; slightly stronger default border for contrast
+                                            color: _passwordError != null
+                                                ? Colors.red.withValues(alpha: 0.8)
+                                                : Colors.white.withValues(alpha: 0.6),
+                                            width: 1,
                                           ),
                                           boxShadow: [
                                             BoxShadow(
-                                              color: Colors.black.withOpacity(
-                                                0.1,
-                                              ),
+                                              color: Colors.black.withValues(alpha: 0.1),
                                               blurRadius: 8,
                                               offset: const Offset(0, 2),
                                             ),
@@ -670,27 +680,30 @@ class _LoginScreenState extends State<LoginScreen> {
                                           controller: _passwordController,
                                           obscureText: _obscurePassword,
                                           style: const TextStyle(
-                                            color: AppTheme.textPrimaryColor,
+                                            color: Colors.white,
                                             fontSize: 16,
                                             fontWeight: FontWeight.w500,
                                           ),
                                           decoration: InputDecoration(
                                             hintText: 'Kata Laluan',
                                             hintStyle: const TextStyle(
-                                              color: AppTheme.textSecondaryColor,
+                                              color: Colors.white70,
                                               fontSize: 16,
                                             ),
+                                            filled: true,
+                                            fillColor: Colors.transparent,
+                                            enabledBorder: InputBorder.none,
+                                            focusedBorder: InputBorder.none,
+                                            errorBorder: InputBorder.none,
+                                            focusedErrorBorder: InputBorder.none,
                                             prefixIcon: Padding(
                                               padding:
                                                   const EdgeInsets.symmetric(
                                                     horizontal: 16,
                                                   ),
                                               child: HugeIcon(
-                                                icon: HugeIcons
-                                                    .strokeRoundedLockPassword,
-                                                color: _passwordFocused
-                                                    ? AppTheme.accentColor
-                                                    : AppTheme.textPrimaryColor,
+                                                icon: HugeIcons.strokeRoundedLockPassword,
+                                                color: Colors.white,
                                                 size: 20,
                                               ),
                                             ),
@@ -767,7 +780,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       backgroundColor: AppTheme.accentColor,
                                       foregroundColor: Colors.white,
                                       shadowColor: AppTheme.accentColor
-                                          .withOpacity(0.3),
+                                          .withValues(alpha: 0.3),
                                       elevation: 0,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(16),
@@ -849,14 +862,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                             // Remember me functionality
                                             setState(() {});
                                           },
-                                          fillColor: MaterialStateProperty.all(
-                                            Colors.white.withOpacity(0.3),
+                                          fillColor: WidgetStateProperty.all(
+                                            Colors.white.withValues(alpha: 0.3),
                                           ),
                                           checkColor: AppTheme.accentColor,
                                           side: BorderSide(
-                                            color: Colors.white.withOpacity(
+                                            color: Colors.white.withValues(alpha: 
                                               0.6,
-                                            ),
+                                              ),
                                             width: 1.5,
                                           ),
                                         ),
@@ -865,7 +878,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       Text(
                                         'Ingat saya',
                                         style: TextStyle(
-                                          color: Colors.white.withOpacity(0.8),
+                                          color: Colors.white.withValues(alpha: 0.8),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -905,7 +918,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     Expanded(
                                       child: Container(
                                         height: 1,
-                                        color: Colors.white.withOpacity(0.3),
+                                        color: Colors.white.withValues(alpha: 0.3),
                                       ),
                                     ),
                                     Padding(
@@ -915,7 +928,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       child: Text(
                                         'ATAU',
                                         style: TextStyle(
-                                          color: Colors.white.withOpacity(0.6),
+                                          color: Colors.white.withValues(alpha: 0.6),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -924,7 +937,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     Expanded(
                                       child: Container(
                                         height: 1,
-                                        color: Colors.white.withOpacity(0.3),
+                                        color: Colors.white.withValues(alpha: 0.3),
                                       ),
                                     ),
                                   ],
@@ -972,9 +985,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         ),
                                         style: OutlinedButton.styleFrom(
                                           side: BorderSide(
-                                            color: Colors.white.withOpacity(
-                                              0.3,
-                                            ),
+                                            color: Colors.white.withValues(alpha: 0.3),
                                           ),
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
@@ -984,8 +995,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           padding: const EdgeInsets.symmetric(
                                             vertical: 12,
                                           ),
-                                          backgroundColor: Colors.white
-                                              .withOpacity(0.1),
+                                          backgroundColor: Colors.white.withValues(alpha: 0.1),
                                         ),
                                       ),
                                     ),
@@ -1013,9 +1023,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         ),
                                         style: OutlinedButton.styleFrom(
                                           side: BorderSide(
-                                            color: Colors.white.withOpacity(
-                                              0.3,
-                                            ),
+                                            color: Colors.white.withValues(alpha: 0.3),
                                           ),
                                           shape: RoundedRectangleBorder(
                                             borderRadius: BorderRadius.circular(
@@ -1026,7 +1034,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                             vertical: 12,
                                           ),
                                           backgroundColor: Colors.white
-                                              .withOpacity(0.1),
+                                              .withValues(alpha: 0.1),
                                         ),
                                       ),
                                     ),
@@ -1047,9 +1055,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                           text: "Belum ada akaun? ",
                                           style: TextStyle(
                                             fontSize: 16,
-                                            color: Colors.white.withOpacity(
-                                              0.8,
-                                            ),
+                                            color: Colors.white.withValues(alpha: 0.8),
                                           ),
                                         ),
                                         TextSpan(
@@ -1081,6 +1087,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
       ),
+      ),
     );
   }
 }
@@ -1091,7 +1098,7 @@ class LandscapePainter extends CustomPainter {
     final paint = Paint();
 
     // Draw distant mountains (background layer)
-    paint.color = Color(0xFF2D5016).withOpacity(0.6);
+    paint.color = Color(0xFF2D5016).withValues(alpha: 0.6);
     Path distantMountains = Path();
     distantMountains.moveTo(0, size.height * 0.4);
     distantMountains.lineTo(size.width * 0.2, size.height * 0.25);
@@ -1104,7 +1111,7 @@ class LandscapePainter extends CustomPainter {
     canvas.drawPath(distantMountains, paint);
 
     // Draw middle mountains
-    paint.color = Color(0xFF3A6B1F).withOpacity(0.8);
+    paint.color = Color(0xFF3A6B1F).withValues(alpha: 0.8);
     Path middleMountains = Path();
     middleMountains.moveTo(0, size.height * 0.6);
     middleMountains.lineTo(size.width * 0.25, size.height * 0.45);
@@ -1129,7 +1136,7 @@ class LandscapePainter extends CustomPainter {
     canvas.drawPath(foregroundHills, paint);
 
     // Draw rice field terraces
-    paint.color = Color(0xFF6B8E23).withOpacity(0.7);
+      paint.color = Color(0xFF6B8E23).withValues(alpha: 0.7);
     for (int i = 0; i < 5; i++) {
       double y = size.height * (0.8 + i * 0.04);
       Path terrace = Path();
@@ -1142,7 +1149,7 @@ class LandscapePainter extends CustomPainter {
     }
 
     // Draw winding path
-    paint.color = Color(0xFF8B7355).withOpacity(0.6);
+      paint.color = Color(0xFF8B7355).withValues(alpha: 0.6);
     paint.strokeWidth = size.width * 0.02;
     paint.style = PaintingStyle.stroke;
     Path windingPath = Path();
@@ -1163,7 +1170,7 @@ class LandscapePainter extends CustomPainter {
 
     // Draw subtle clouds
     paint.style = PaintingStyle.fill;
-    paint.color = Colors.white.withOpacity(0.3);
+      paint.color = Colors.white.withValues(alpha: 0.3);
     _drawSoftCloud(
       canvas,
       paint,
@@ -1184,7 +1191,7 @@ class LandscapePainter extends CustomPainter {
     );
 
     // Add some trees silhouettes
-    paint.color = Color(0xFF2D4A1A).withOpacity(0.8);
+      paint.color = Color(0xFF2D4A1A).withValues(alpha: 0.8);
     _drawTreeSilhouette(
       canvas,
       paint,

@@ -1,0 +1,630 @@
+Resolving dependencies...
+Downloading packages...
+  app_links 6.4.0 (6.4.1 available)
+  characters 1.4.0 (1.4.1 available)
+  charts_flutter 0.12.0 (discontinued)
+  flutter_dotenv 5.2.1 (6.0.0 available)
+  flutter_launcher_icons 0.13.1 (0.14.4 available)
+  flutter_lints 5.0.0 (6.0.0 available)
+  flutter_map 6.2.1 (8.2.2 available)
+  flutter_plugin_android_lifecycle 2.0.29 (2.0.32 available)
+  flutter_riverpod 2.6.1 (3.0.3 available)
+  functions_client 2.4.3 (2.5.0 available)
+  geolocator 12.0.0 (14.0.2 available)
+  geolocator_android 4.6.2 (5.0.2 available)
+  go_router 14.8.1 (16.3.0 available)
+  google_maps 8.1.1 (8.2.0 available)
+  google_maps_flutter 2.12.3 (2.13.1 available)
+  google_maps_flutter_android 2.18.1 (2.18.4 available)
+  google_maps_flutter_platform_interface 2.13.0 (2.14.0 available)
+  google_maps_flutter_web 0.5.12+2 (0.5.14+2 available)
+  gotrue 2.13.0 (2.16.0 available)
+  http 1.4.0 (1.5.0 available)
+  hugeicons 0.0.11 (1.1.1 available)
+  intl 0.17.0 (0.20.2 available)
+  lints 5.1.1 (6.0.0 available)
+  logger 2.6.1 (2.6.2 available)
+  material_color_utilities 0.11.1 (0.13.0 available)
+  meta 1.16.0 (1.17.0 available)
+  path_provider_android 2.2.17 (2.2.20 available)
+  path_provider_foundation 2.4.1 (2.4.3 available)
+  permission_handler 11.4.0 (12.0.1 available)
+  permission_handler_android 12.1.0 (13.0.1 available)
+  postgrest 2.4.2 (2.5.0 available)
+  realtime_client 2.5.1 (2.6.0 available)
+  riverpod 2.6.1 (3.0.3 available)
+  shared_preferences_android 2.4.10 (2.4.15 available)
+  shared_preferences_foundation 2.5.4 (2.5.5 available)
+  storage_client 2.4.0 (2.4.1 available)
+  supabase 2.8.0 (2.10.0 available)
+  supabase_flutter 2.9.1 (2.10.3 available)
+  test_api 0.7.6 (0.7.7 available)
+  unicode 0.3.1 (1.1.8 available)
+  url_launcher_android 6.3.16 (6.3.24 available)
+  url_launcher_ios 6.3.3 (6.3.5 available)
+  url_launcher_macos 3.2.2 (3.2.4 available)
+  vm_service 15.0.0 (15.0.2 available)
+Got dependencies!
+1 package is discontinued.
+43 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Analyzing sawah_app...                                          
+
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:27:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:36:11 - avoid_print
+  error - The argument type 'Failure (where Failure is defined in c:\Users\kumar\AISY-APP\sawah_app\lib\domain\failures\failure.dart)' can't be assigned to the parameter type 'Failure (where Failure is defined in c:\Users\kumar\AISY-APP\sawah_app\lib\core\errors\failures.dart)'.  - lib\core\services\auto_task_service.dart:37:23 - argument_type_not_assignable
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:41:13 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:57:28 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:62:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:67:7 - avoid_print
+  error - The named parameter 'message' is required, but there's no corresponding argument - lib\core\services\auto_task_service.dart:68:19 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 1 found - lib\core\services\auto_task_service.dart:68:33 - extra_positional_arguments_could_be_named
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:128:7 - avoid_print
+  error - The named parameter 'message' is required, but there's no corresponding argument - lib\core\services\auto_task_service.dart:129:19 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 1 found - lib\core\services\auto_task_service.dart:129:33 - extra_positional_arguments_could_be_named
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:140:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:149:11 - avoid_print
+  error - The argument type 'Failure (where Failure is defined in c:\Users\kumar\AISY-APP\sawah_app\lib\domain\failures\failure.dart)' can't be assigned to the parameter type 'Failure (where Failure is defined in c:\Users\kumar\AISY-APP\sawah_app\lib\core\errors\failures.dart)'.  - lib\core\services\auto_task_service.dart:150:23 - argument_type_not_assignable
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:167:28 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:184:36 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:193:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:198:7 - avoid_print
+  error - The named parameter 'message' is required, but there's no corresponding argument - lib\core\services\auto_task_service.dart:199:19 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 1 found - lib\core\services\auto_task_service.dart:199:33 - extra_positional_arguments_could_be_named
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:206:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:213:24 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:214:18 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:218:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\auto_task_service.dart:221:7 - avoid_print
+  error - The named parameter 'message' is required, but there's no corresponding argument - lib\core\services\auto_task_service.dart:222:19 - missing_required_argument
+  error - Too many positional arguments: 0 expected, but 1 found - lib\core\services\auto_task_service.dart:222:33 - extra_positional_arguments_could_be_named
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:29:7 - undefined_identifier
+  error - The method 'isLeft' can't be unconditionally invoked because the receiver can be 'null' - lib\core\services\field_task_service.dart:43:23 - unchecked_use_of_nullable_value
+  error - The method 'fold' can't be unconditionally invoked because the receiver can be 'null' - lib\core\services\field_task_service.dart:44:33 - unchecked_use_of_nullable_value
+  error - The method 'fold' can't be unconditionally invoked because the receiver can be 'null' - lib\core\services\field_task_service.dart:47:33 - unchecked_use_of_nullable_value
+   info - Uses 'await' on an instance of 'EnhancedFieldTaskEntity', which is not a subtype of 'Future' - lib\core\services\field_task_service.dart:53:22 - await_only_futures
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:75:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:79:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:89:7 - undefined_identifier
+  error - The method 'isLeft' can't be unconditionally invoked because the receiver can be 'null' - lib\core\services\field_task_service.dart:101:23 - unchecked_use_of_nullable_value
+  error - The method 'fold' can't be unconditionally invoked because the receiver can be 'null' - lib\core\services\field_task_service.dart:102:33 - unchecked_use_of_nullable_value
+  error - The method 'fold' can't be unconditionally invoked because the receiver can be 'null' - lib\core\services\field_task_service.dart:105:33 - unchecked_use_of_nullable_value
+  error - The argument type 'double' can't be assigned to the parameter type 'int'.  - lib\core\services\field_task_service.dart:118:9 - argument_type_not_assignable
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:122:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:126:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:134:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:144:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:148:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:156:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:171:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:179:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:197:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:207:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:231:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:235:7 - undefined_identifier
+  error - The method 'fromMap' isn't defined for the type 'LandEntity' - lib\core\services\field_task_service.dart:250:25 - undefined_method
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:252:7 - undefined_identifier
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\core\services\field_task_service.dart:275:26 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\core\services\field_task_service.dart:276:26 - undefined_enum_constant
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:286:7 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:321:9 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:335:9 - undefined_identifier
+  error - Undefined name '_logger' - lib\core\services\field_task_service.dart:423:7 - undefined_identifier
+  error - The method 'fromString' isn't defined for the type 'TaskStatus' - lib\core\services\field_task_service.dart:434:26 - undefined_method
+  error - The method 'toJson' isn't defined for the type 'TaskStatus' - lib\core\services\field_task_service.dart:468:29 - undefined_method
+   info - Don't invoke 'print' in production code - lib\core\services\location_code_service.dart:252:7 - avoid_print
+  error - The getter 'strokeRoundedPlant' isn't defined for the type 'HugeIcons' - lib\core\services\notification_service.dart:83:23 - undefined_getter
+  error - Undefined class 'HugeIconStroke' - lib\core\services\notification_service.dart:244:5 - undefined_class
+  error - Undefined class 'HugeIconStroke' - lib\core\services\notification_service.dart:334:3 - undefined_class
+  error - The getter 'strokeRoundedAlertTriangle' isn't defined for the type 'HugeIcons' - lib\core\services\notification_service.dart:341:26 - undefined_getter
+  error - The getter 'strokeRoundedClipboardTask' isn't defined for the type 'HugeIcons' - lib\core\services\notification_service.dart:345:26 - undefined_getter
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:34:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:38:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:53:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:57:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:74:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:83:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:85:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:95:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:109:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:116:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:135:32 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:136:30 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:219:7 - avoid_print
+warning - The value of the local variable 'newHarvestDate' isn't used - lib\core\services\phase_automation_service.dart:225:17 - unused_local_variable
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:238:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:251:22 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:258:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:262:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:272:22 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:283:13 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:288:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:304:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:306:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:421:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\phase_automation_service.dart:443:5 - avoid_print
+warning - The value of the local variable 'elapsedDays' isn't used - lib\core\services\phase_progress_calculator.dart:145:17 - unused_local_variable
+   info - Use the null-aware operator '?.' rather than an explicit 'null' comparison - lib\core\services\phase_progress_calculator.dart:245:47 - prefer_null_aware_operators
+warning - Unused import: 'package:hugeicons/hugeicons.dart' - lib\core\services\realtime_task_service.dart:3:8 - unused_import
+warning - Unused import: '../theme/app_theme.dart' - lib\core\services\realtime_task_service.dart:5:8 - unused_import
+warning - Unused import: '../../domain/entities/land_entity.dart' - lib\core\services\realtime_task_service.dart:8:8 - unused_import
+warning - Unused import: '../../core/services/field_task_service.dart' - lib\core\services\realtime_task_service.dart:9:8 - unused_import
+warning - The receiver can't be null, so the null-aware operator '?[' is unnecessary - lib\core\services\realtime_task_service.dart:67:84 - invalid_null_aware_operator
+warning - The operand can't be 'null', so the condition is always 'false' - lib\core\services\realtime_task_service.dart:70:16 - unnecessary_null_comparison
+  error - The type 'PostgresChangeEvent' isn't exhaustively matched by the switch cases since it doesn't match the pattern 'PostgresChangeEvent.all' - lib\core\services\realtime_task_service.dart:72:5 - non_exhaustive_switch_statement
+warning - The left operand can't be null, so the right operand is never executed - lib\core\services\realtime_task_service.dart:80:49 - dead_null_aware_expression
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\core\services\realtime_task_service.dart:162:23 - undefined_enum_constant
+warning - The operand can't be 'null', so the condition is always 'false' - lib\core\services\realtime_task_service.dart:173:16 - unnecessary_null_comparison
+warning - Unnecessary cast - lib\core\services\realtime_task_service.dart:293:21 - unnecessary_cast
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\core\services\realtime_task_service.dart:464:27 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\core\services\realtime_task_service.dart:471:27 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\core\services\realtime_task_service.dart:478:27 - undefined_enum_constant
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:29:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:33:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:48:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:52:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:69:7 - avoid_print
+   info - Uses 'await' on an instance of 'void', which is not a subtype of 'Future' - lib\core\services\reminder_service.dart:75:7 - await_only_futures
+  error - This expression has a type of 'void' so its value can't be used - lib\core\services\reminder_service.dart:75:32 - use_of_void_result
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:76:22 - avoid_print
+   info - Uses 'await' on an instance of 'void', which is not a subtype of 'Future' - lib\core\services\reminder_service.dart:78:11 - await_only_futures
+  error - This expression has a type of 'void' so its value can't be used - lib\core\services\reminder_service.dart:78:39 - use_of_void_result
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:79:26 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:87:15 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:93:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:141:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:145:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:163:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:167:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:189:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:193:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:215:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:219:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:235:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:239:7 - avoid_print
+   info - Uses 'await' on an instance of 'void', which is not a subtype of 'Future' - lib\core\services\reminder_service.dart:252:7 - await_only_futures
+  error - This expression has a type of 'void' so its value can't be used - lib\core\services\reminder_service.dart:252:32 - use_of_void_result
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:253:22 - avoid_print
+   info - Uses 'await' on an instance of 'void', which is not a subtype of 'Future' - lib\core\services\reminder_service.dart:255:11 - await_only_futures
+  error - This expression has a type of 'void' so its value can't be used - lib\core\services\reminder_service.dart:255:39 - use_of_void_result
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:256:26 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:304:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:306:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\services\reminder_service.dart:354:5 - avoid_print
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\core\services\task_dependency_service.dart:103:57 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\core\services\task_dependency_service.dart:104:71 - undefined_enum_constant
+  error - Conditions must have a static type of 'bool' - lib\core\services\task_dependency_service.dart:213:15 - non_bool_condition
+  error - The method 'toJson' isn't defined for the type 'TaskStatus' - lib\core\services\task_dependency_service.dart:301:28 - undefined_method
+  error - The method 'fromString' isn't defined for the type 'TaskStatus' - lib\core\services\task_dependency_service.dart:314:26 - undefined_method
+   info - Don't invoke 'print' in production code - lib\core\utils\logger.dart:39:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\utils\logger.dart:41:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\core\utils\logger.dart:44:7 - avoid_print
+  error - Target of URI doesn't exist: '../../core/services/logger.dart' - lib\data\repositories\analytics_repository_impl.dart:8:8 - uri_does_not_exist
+  error - Undefined class 'Logger' - lib\data\repositories\analytics_repository_impl.dart:14:9 - undefined_class
+  error - Undefined name 'LandEntity' - lib\data\repositories\analytics_repository_impl.dart:35:21 - undefined_identifier
+  error - The method 'fromMap' isn't defined for the type 'EnhancedFieldTaskEntity' - lib\data\repositories\analytics_repository_impl.dart:60:71 - undefined_method
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:86:19 - undefined_method
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:117:19 - undefined_method
+  error - The method 'fromMap' isn't defined for the type 'EnhancedFieldTaskEntity' - lib\data\repositories\analytics_repository_impl.dart:136:71 - undefined_method
+  error - The property 'status' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:140:51 - unchecked_use_of_nullable_value
+  error - The method 'where' isn't defined for the type 'int' - lib\data\repositories\analytics_repository_impl.dart:141:42 - undefined_method
+  error - The property 'actualDuration' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:150:13 - unchecked_use_of_nullable_value
+  error - The property 'estimatedDuration' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:150:41 - unchecked_use_of_nullable_value
+  error - The property 'actualDuration' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:154:53 - unchecked_use_of_nullable_value
+  error - The operator '+' can't be unconditionally invoked because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:154:89 - unchecked_use_of_nullable_value
+  error - The property 'estimatedDuration' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:158:53 - unchecked_use_of_nullable_value
+  error - The operator '+' can't be unconditionally invoked because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:158:92 - unchecked_use_of_nullable_value
+  error - The method 'where' isn't defined for the type 'int' - lib\data\repositories\analytics_repository_impl.dart:162:46 - undefined_method
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:203:19 - undefined_method
+  error - The method 'in_' isn't defined for the type 'PostgrestFilterBuilder' - lib\data\repositories\analytics_repository_impl.dart:224:23 - undefined_method
+  error - The method 'fromMap' isn't defined for the type 'EnhancedFieldTaskEntity' - lib\data\repositories\analytics_repository_impl.dart:228:71 - undefined_method
+warning - The operand can't be 'null', so the condition is always 'true' - lib\data\repositories\analytics_repository_impl.dart:248:61 - unnecessary_null_comparison
+warning - The '!' will have no effect because the receiver can't be null - lib\data\repositories\analytics_repository_impl.dart:256:63 - unnecessary_non_null_assertion
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:282:19 - undefined_method
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:309:40 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:310:40 - undefined_getter
+  error - The method 'fromMap' isn't defined for the type 'EnhancedFieldTaskEntity' - lib\data\repositories\analytics_repository_impl.dart:312:73 - undefined_method
+  error - The property 'status' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:313:53 - unchecked_use_of_nullable_value
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:315:32 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:316:21 - undefined_getter
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:316:47 - undefined_getter
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:317:47 - undefined_getter
+  error - The getter 'stageName' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:320:28 - undefined_getter
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:321:28 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:322:26 - undefined_getter
+  error - The getter 'progressPercentage' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:323:37 - undefined_getter
+  error - The getter 'expectedDuration' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:325:35 - undefined_getter
+  error - The property 'id' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:326:55 - unchecked_use_of_nullable_value
+  error - The getter 'temperature' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:328:30 - undefined_getter
+  error - The getter 'rainfall' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:329:27 - undefined_getter
+  error - The getter 'fertilizerApplied' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:331:41 - undefined_getter
+  error - The getter 'irrigationCompleted' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:332:43 - undefined_getter
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:342:19 - undefined_method
+  error - The method 'fromMap' isn't defined for the type 'EnhancedFieldTaskEntity' - lib\data\repositories\analytics_repository_impl.dart:367:73 - undefined_method
+  error - The property 'id' can't be unconditionally accessed because the receiver can be 'null' - lib\data\repositories\analytics_repository_impl.dart:368:50 - unchecked_use_of_nullable_value
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:410:19 - undefined_method
+  error - Undefined name 'LandEntity' - lib\data\repositories\analytics_repository_impl.dart:428:21 - undefined_identifier
+  error - The method 'DatabaseFailure' isn't defined for the type 'AnalyticsRepositoryImpl' - lib\data\repositories\analytics_repository_impl.dart:510:19 - undefined_method
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:596:39 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:597:18 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:597:66 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:602:30 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:603:19 - undefined_getter
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:603:45 - undefined_getter
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:604:45 - undefined_getter
+  error - The getter 'stageName' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:607:26 - undefined_getter
+  error - The getter 'startDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:608:26 - undefined_getter
+  error - The getter 'endDate' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:609:24 - undefined_getter
+  error - The getter 'progressPercentage' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:610:35 - undefined_getter
+  error - The getter 'expectedDuration' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:612:33 - undefined_getter
+  error - The getter 'temperature' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:615:28 - undefined_getter
+  error - The getter 'rainfall' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:616:25 - undefined_getter
+  error - The getter 'fertilizerApplied' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:618:39 - undefined_getter
+  error - The getter 'irrigationCompleted' isn't defined for the type 'FieldGrowthStageEntity' - lib\data\repositories\analytics_repository_impl.dart:619:41 - undefined_getter
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:694:23 - creation_with_non_type
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:705:23 - creation_with_non_type
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:717:23 - creation_with_non_type
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:723:23 - creation_with_non_type
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:732:23 - creation_with_non_type
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:738:23 - creation_with_non_type
+  error - The name 'NotImplementedFailure' isn't a class - lib\data\repositories\analytics_repository_impl.dart:749:23 - creation_with_non_type
+  error - The method 'filter' isn't defined for the type 'PostgrestTransformBuilder' - lib\data\repositories\crop_task_template_repository_impl.dart:76:23 - undefined_method
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:48:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:49:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:50:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:56:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:57:7 - avoid_print
+warning - Unnecessary cast - lib\data\repositories\land_repository_impl.dart:57:64 - unnecessary_cast
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:65:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:68:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:71:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:72:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:73:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:74:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:75:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:76:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:77:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:83:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:87:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:88:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\data\repositories\land_repository_impl.dart:92:7 - avoid_print
+warning - Unnecessary type check; the result is always 'true' - lib\data\repositories\simplified_sawah_repository.dart:22:13 - unnecessary_type_check
+warning - Unnecessary type check; the result is always 'true' - lib\data\repositories\simplified_sawah_repository.dart:45:11 - unnecessary_type_check
+warning - Unnecessary type check; the result is always 'true' - lib\data\repositories\simplified_sawah_repository.dart:69:13 - unnecessary_type_check
+warning - Unnecessary type check; the result is always 'true' - lib\data\repositories\simplified_sawah_repository.dart:94:13 - unnecessary_type_check
+warning - Unnecessary type check; the result is always 'true' - lib\data\repositories\simplified_sawah_repository.dart:121:11 - unnecessary_type_check
+warning - Unnecessary type check; the result is always 'true' - lib\data\repositories\simplified_sawah_repository.dart:147:11 - unnecessary_type_check
+   info - Unnecessary braces in a string interpolation - lib\data\repositories\user_repository_impl.dart:212:28 - unnecessary_brace_in_string_interps
+warning - The value of the field '<unnamed>' isn't used - lib\domain\entities\enhanced_field_task_entity.dart:124:6 - unused_field
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:125:9 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:126:12 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:127:14 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:128:10 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:129:13 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:130:12 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:131:13 - extra_positional_arguments
+  error - Too many positional arguments: 0 expected, but 2 found - lib\domain\entities\enhanced_field_task_entity.dart:132:10 - extra_positional_arguments
+  error - Expected an identifier - lib\domain\entities\enhanced_field_task_entity.dart:134:3 - missing_identifier
+  error - Expected to find '}' - lib\domain\entities\enhanced_field_task_entity.dart:134:3 - expected_token
+  error - The type 'TaskStatus' isn't exhaustively matched by the switch cases since it doesn't match the pattern 'TaskStatus.null' - lib\domain\entities\enhanced_field_task_entity.dart:374:5 - non_exhaustive_switch_statement
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\domain\entities\enhanced_field_task_entity.dart:462:52 - undefined_enum_constant
+  error - The name 'completionPercentage' is already defined - lib\domain\entities\enhanced_field_task_entity.dart:493:14 - duplicate_definition
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\domain\entities\enhanced_field_task_entity.dart:495:30 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\domain\entities\map_field_entity.dart:214:23 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\domain\entities\map_field_entity.dart:216:23 - undefined_enum_constant
+  error - Invalid constant value - lib\domain\entities\map_field_entity.dart:250:75 - invalid_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\domain\entities\map_field_entity.dart:397:23 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\domain\entities\map_field_entity.dart:403:23 - undefined_enum_constant
+  error - Expected a method, getter, setter or operator declaration - lib\domain\entities\map_field_entity.dart:424:1 - expected_executable
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\domain\entities\map_field_entity.dart:504:54 - undefined_enum_constant
+   info - Parameters ''message' and 'code'' could be super parameters - lib\domain\failures\failure.dart:21:9 - use_super_parameters
+   info - Parameter 'message' could be a super parameter - lib\domain\failures\failure.dart:27:9 - use_super_parameters
+   info - Parameter 'message' could be a super parameter - lib\domain\failures\failure.dart:33:9 - use_super_parameters
+   info - Parameter 'message' could be a super parameter - lib\domain\failures\failure.dart:39:9 - use_super_parameters
+   info - Parameter 'message' could be a super parameter - lib\domain\failures\failure.dart:45:9 - use_super_parameters
+   info - Parameter 'message' could be a super parameter - lib\domain\failures\failure.dart:51:9 - use_super_parameters
+   info - Parameter 'message' could be a super parameter - lib\domain\failures\failure.dart:57:9 - use_super_parameters
+warning - The declaration '_formatDate' isn't referenced - lib\features\admin\operations\data\inventory_repository.dart:264:17 - unused_element
+warning - The declaration '_formatUsage' isn't referenced - lib\features\admin\operations\data\inventory_repository.dart:297:17 - unused_element
+   info - Don't invoke 'print' in production code - lib\features\admin\operations\data\tasks_repository.dart:104:7 - avoid_print
+warning - The declaration '_getStatusColor' isn't referenced - lib\features\admin\operations\data\tasks_repository.dart:187:16 - unused_element
+warning - The declaration '_getStatusIcon' isn't referenced - lib\features\admin\operations\data\tasks_repository.dart:202:19 - unused_element
+   info - Parameter 'key' could be a super parameter - lib\features\admin\operations\screens\admin_operations_screen.dart:11:9 - use_super_parameters
+  error - The getter 'strokeRoundedChartLine' isn't defined for the type 'HugeIcons' - lib\features\admin\operations\screens\admin_operations_screen.dart:308:27 - undefined_getter
+  error - The getter 'strokeRoundedMapLocation02' isn't defined for the type 'HugeIcons' - lib\features\admin\operations\screens\admin_operations_screen.dart:317:27 - undefined_getter
+warning - The value of the field '_selectedTypeFilter' isn't used - lib\features\admin\operations\screens\admin_operations_screen.dart:435:10 - unused_field
+   info - Parameter 'key' could be a super parameter - lib\features\admin\operations\screens\admin_operations_screen.dart:827:9 - use_super_parameters
+   info - Don't use 'BuildContext's across async gaps - lib\features\admin\operations\screens\admin_operations_screen.dart:1282:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\admin\operations\screens\admin_operations_screen.dart:1286:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\admin\operations\screens\admin_operations_screen.dart:1294:28 - use_build_context_synchronously
+   info - Parameter 'key' could be a super parameter - lib\features\admin\reports\screens\admin_report_screen.dart:4:9 - use_super_parameters
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\gallery\screens\gallery_detail_screen.dart:307:35 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\gallery\screens\gallery_screen.dart:108:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\gallery\screens\gallery_screen.dart:203:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\gallery\screens\gallery_screen.dart:438:34 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\history\screens\history_screen.dart:107:32 - deprecated_member_use
+   info - Unnecessary use of 'toList' in a spread - lib\features\client\history\screens\history_screen.dart:375:54 - unnecessary_to_list_in_spreads
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\history\screens\history_screen.dart:389:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\history\screens\history_screen.dart:454:36 - deprecated_member_use
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary - lib\features\client\home\screens\field_progress_screen.dart:112:25 - invalid_null_aware_operator
+warning - The operand can't be 'null', so the condition is always 'true' - lib\features\client\home\screens\field_progress_screen.dart:119:26 - unnecessary_null_comparison
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\shop\screens\shop_screen.dart:138:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\shop\screens\shop_screen.dart:196:32 - deprecated_member_use
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\features\client\shop\screens\shop_screen.dart:298:12 - sized_box_for_whitespace
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\client\shop\screens\shop_screen.dart:378:32 - deprecated_member_use
+warning - Unused import: '../../../../models/sawah.dart' - lib\features\staff\home\screens\staff_home_screen.dart:4:8 - unused_import
+warning - The left operand can't be null, so the right operand is never executed - lib\features\staff\home\screens\staff_home_screen.dart:223:54 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\features\staff\home\screens\staff_home_screen.dart:236:48 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\features\staff\home\screens\staff_home_screen.dart:275:62 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\features\staff\home\screens\staff_home_screen.dart:290:48 - dead_null_aware_expression
+warning - The left operand can't be null, so the right operand is never executed - lib\features\staff\home\screens\staff_home_screen.dart:292:63 - dead_null_aware_expression
+warning - Unused import: '../../../models/sawah.dart' - lib\features\staff\map\controller.dart:6:8 - unused_import
+   info - Don't invoke 'print' in production code - lib\features\staff\map\controller.dart:58:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\features\staff\map\controller.dart:106:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\features\staff\map\controller.dart:155:7 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\controller.dart:182:30 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\controller.dart:183:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\controller.dart:215:43 - deprecated_member_use
+warning - Unused import: '../../../../models/sawah.dart' - lib\features\staff\map\screens\staff_map_screen.dart:4:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\screens\staff_map_screen.dart:90:67 - deprecated_member_use
+warning - Unused import: '../../../../models/sawah.dart' - lib\features\staff\map\widgets\land_details_modal.dart:2:8 - unused_import
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\widgets\map_controls.dart:43:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\widgets\map_legend.dart:15:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\map\widgets\search_box.dart:130:43 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\features\staff\notifications\data\notifications_repository.dart:27:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\features\staff\notifications\data\notifications_repository.dart:30:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\features\staff\notifications\data\notifications_repository.dart:47:7 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\notifications\screens\notifications_screen.dart:96:74 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\notifications\screens\notifications_screen.dart:124:82 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\notifications\screens\notifications_screen.dart:132:90 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\notifications\screens\notifications_screen.dart:174:50 - deprecated_member_use
+warning - Unused import: '../../../../models/sawah.dart' - lib\features\staff\task\controller\task_controller.dart:5:8 - unused_import
+   info - Don't invoke 'print' in production code - lib\features\staff\task\controller\task_controller.dart:36:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\features\staff\task\controller\task_controller.dart:63:7 - avoid_print
+   info - Unnecessary override - lib\features\staff\task\controller\task_controller.dart:153:8 - unnecessary_overrides
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\screens\task_screen.dart:115:33 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\features\staff\task\widgets\create_task_dialog.dart:40:7 - avoid_print
+   info - Don't use 'BuildContext's across async gaps - lib\features\staff\task\widgets\create_task_dialog.dart:69:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\staff\task\widgets\create_task_dialog.dart:73:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps - lib\features\staff\task\widgets\create_task_dialog.dart:81:28 - use_build_context_synchronously
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\features\staff\task\widgets\create_task_dialog.dart:132:17 - deprecated_member_use
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\features\staff\task\widgets\create_task_dialog.dart:155:17 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\summary_chip.dart:16:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\summary_chip.dart:21:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\task_card.dart:37:33 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\task_card.dart:76:44 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\task_card.dart:101:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\task_card.dart:109:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\staff\task\widgets\task_card.dart:114:60 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\main.dart:28:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:30:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:79:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:85:13 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:91:13 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:95:15 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:97:15 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:105:19 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:110:21 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:116:19 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:123:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:126:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\main.dart:186:7 - avoid_print
+warning - Unused import: 'widgets/admin_header.dart' - lib\presentation\admin\home\admin_home_screen.dart:11:8 - unused_import
+warning - Unused import: 'widgets/priority_alerts.dart' - lib\presentation\admin\home\admin_home_screen.dart:12:8 - unused_import
+warning - Unused import: 'widgets/stats_grid.dart' - lib\presentation\admin\home\admin_home_screen.dart:13:8 - unused_import
+warning - Unused import: 'widgets/admin_quick_actions.dart' - lib\presentation\admin\home\admin_home_screen.dart:14:8 - unused_import
+   info - Use an initializing formal to assign a parameter to a field - lib\presentation\admin\home\admin_home_screen.dart:65:7 - prefer_initializing_formals
+warning - The value of the local variable 'url' isn't used - lib\presentation\admin\home\admin_home_screen.dart:90:13 - unused_local_variable
+warning - The declaration '_parseWeatherData' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:167:22 - unused_element
+  error - Invalid constant value - lib\presentation\admin\home\admin_home_screen.dart:583:36 - invalid_constant
+  error - The getter 'strokeRoundedMap01' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\admin_home_screen.dart:583:46 - undefined_getter
+warning - The declaration '_buildEnhancedQuickActions' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:774:10 - unused_element
+warning - The declaration '_buildRealTimeActivityFeed' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:875:10 - unused_element
+  error - The getter 'strokeRoundedMap01' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\admin_home_screen.dart:1017:26 - undefined_getter
+  error - The getter 'strokeRoundedInfoCircle' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\admin_home_screen.dart:1021:26 - undefined_getter
+warning - The '!' will have no effect because the receiver can't be null - lib\presentation\admin\home\admin_home_screen.dart:1053:69 - unnecessary_non_null_assertion
+   info - Use a 'SizedBox' to add whitespace to a layout - lib\presentation\admin\home\admin_home_screen.dart:1068:11 - sized_box_for_whitespace
+warning - The declaration '_buildHeader' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:1200:10 - unused_element
+warning - The declaration '_buildStatsGrid' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:1271:10 - unused_element
+warning - The declaration '_buildLoadingState' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:1365:10 - unused_element
+warning - The declaration '_buildQuickActions' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:1428:10 - unused_element
+warning - The declaration '_buildInsights' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:1537:10 - unused_element
+warning - The declaration '_buildInsightsLoading' isn't referenced - lib\presentation\admin\home\admin_home_screen.dart:1629:10 - unused_element
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used - lib\presentation\admin\home\admin_home_screen.dart:2217:61 - invalid_null_aware_operator
+warning - Unused import: '../../../../core/theme/app_theme.dart' - lib\presentation\admin\home\widgets\admin_header.dart:4:8 - unused_import
+  error - The getter 'strokeRoundedThunder' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\admin_header.dart:120:49 - undefined_getter
+  error - The getter 'strokeRoundedRain01' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\admin_header.dart:121:46 - undefined_getter
+  error - The getter 'strokeRoundedCloud01' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\admin_header.dart:123:47 - undefined_getter
+  error - The getter 'strokeRoundedCloudFog' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\admin_header.dart:124:67 - undefined_getter
+  error - Invalid constant value - lib\presentation\admin\home\widgets\priority_alerts.dart:39:45 - invalid_constant
+  error - The getter 'strokeRoundedWarning02' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\priority_alerts.dart:39:55 - undefined_getter
+  error - The named parameter 'color' is required, but there's no corresponding argument - lib\presentation\admin\home\widgets\priority_alerts.dart:43:31 - missing_required_argument
+  error - The getter 'strokeRoundedMap01' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\stats_grid.dart:45:27 - undefined_getter
+  error - The getter 'strokeRoundedWarning02' isn't defined for the type 'HugeIcons' - lib\presentation\admin\home\widgets\stats_grid.dart:63:27 - undefined_getter
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used - lib\presentation\admin\home\widgets\stats_grid.dart:124:61 - invalid_null_aware_operator
+warning - The declaration '_buildNotificationsStats' isn't referenced - lib\presentation\admin\notifications\notifications_dialog.dart:94:10 - unused_element
+warning - The declaration '_buildNotificationsList' isn't referenced - lib\presentation\admin\notifications\notifications_dialog.dart:177:10 - unused_element
+warning - The declaration '_buildEmptyState' isn't referenced - lib\presentation\admin\notifications\notifications_dialog.dart:299:10 - unused_element
+warning - The declaration '_buildErrorState' isn't referenced - lib\presentation\admin\notifications\notifications_dialog.dart:331:10 - unused_element
+warning - The declaration '_markAllAsRead' isn't referenced - lib\presentation\admin\notifications\notifications_dialog.dart:422:16 - unused_element
+warning - Unused import: '../providers/admin_providers.dart' - lib\presentation\admin\operations\operations_screen.dart:7:8 - unused_import
+warning - Unused import: 'package:flutter_animate/flutter_animate.dart' - lib\presentation\admin\operations\widgets\add_task_dialog.dart:3:8 - unused_import
+   info - Don't invoke 'print' in production code - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:92:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:100:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:132:5 - avoid_print
+warning - The declaration '_buildTimelineSection' isn't referenced - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:381:10 - unused_element
+warning - The declaration '_getStatusColor' isn't referenced - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:564:9 - unused_element
+warning - The value of the local variable 'polygonJson' isn't used - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:1241:13 - unused_local_variable
+warning - The declaration '_formatCoordinates' isn't referenced - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:1272:10 - unused_element
+warning - The declaration '_generateCardinalDirectionMarkers' isn't referenced - lib\presentation\admin\sawah\pages\sawah_detail_page.dart:1327:16 - unused_element
+   info - Don't invoke 'print' in production code - lib\presentation\admin\sawah\screens\add_field_screen.dart:292:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\presentation\admin\sawah\screens\add_field_screen.dart:318:7 - avoid_print
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:146:44 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:150:46 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:159:46 - undefined_getter
+  error - The getter 'displayName' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:221:36 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:226:42 - undefined_getter
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:434:46 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:460:46 - undefined_enum_constant
+  error - Undefined class 'HugeIconStroke' - lib\presentation\widgets\enhanced_task_card.dart:522:3 - undefined_class
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:524:23 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\enhanced_task_card.dart:530:23 - undefined_enum_constant
+warning - The value of the field '_isRefreshing' isn't used - lib\presentation\widgets\enhanced_task_management_interface.dart:48:8 - unused_field
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\enhanced_task_management_interface.dart:75:56 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\enhanced_task_management_interface.dart:244:46 - undefined_enum_constant
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_management_interface.dart:620:44 - undefined_getter
+  error - The getter 'displayName' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_management_interface.dart:628:32 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\enhanced_task_management_interface.dart:649:44 - undefined_getter
+warning - Unused import: '../../core/theme/app_theme.dart' - lib\presentation\widgets\field_dashboard_demo_screen.dart:3:8 - unused_import
+  error - Invalid constant value - lib\presentation\widgets\field_dashboard_demo_screen.dart:60:28 - invalid_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:117:30 - undefined_enum_constant
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:236:47 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:244:41 - undefined_getter
+  error - The getter 'displayName' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:265:39 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:270:45 - undefined_getter
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:328:45 - undefined_enum_constant
+  error - Undefined class 'HugeIconStroke' - lib\presentation\widgets\field_detail_with_tasks.dart:403:3 - undefined_class
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:405:23 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\field_detail_with_tasks.dart:411:23 - undefined_enum_constant
+  error - The getter 'strokeRoundedStack02' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:94:31 - undefined_getter
+  error - The getter 'strokeRoundedRefreshCw01' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:102:31 - undefined_getter
+  error - The getter 'strokeRoundedMapLocation02' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:142:56 - undefined_getter
+  error - The getter 'strokeRoundedCheckSquare02' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:144:53 - undefined_getter
+  error - The getter 'strokeRoundedCloudRain' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:145:55 - undefined_getter
+  error - The constructor being called isn't a const constructor - lib\presentation\widgets\field_map_integration.dart:372:20 - const_with_non_const
+  error - The getter 'strokeRoundedMinus' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:393:29 - undefined_getter
+  error - The getter 'strokeRoundedGroup02' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:407:29 - undefined_getter
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\field_map_integration.dart:726:23 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\field_map_integration.dart:728:23 - undefined_enum_constant
+  error - The getter 'strokeRoundedSquare02' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_map_integration.dart:731:26 - undefined_getter
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\field_map_integration.dart:748:76 - undefined_enum_constant
+   info - Don't use 'BuildContext's across async gaps - lib\presentation\widgets\field_map_integration.dart:824:26 - use_build_context_synchronously
+  error - The getter 'displayName' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\field_map_integration.dart:879:54 - undefined_getter
+  error - The getter 'strokeRoundedDashboard01' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_progress_dashboard.dart:95:27 - undefined_getter
+  error - The getter 'strokeRoundedRefresh01' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_progress_dashboard.dart:112:31 - undefined_getter
+  error - The getter 'strokeRoundedDashboard01' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_progress_dashboard.dart:159:31 - undefined_getter
+  error - The getter 'strokeRoundedTimeline01' isn't defined for the type 'HugeIcons' - lib\presentation\widgets\field_progress_dashboard.dart:167:31 - undefined_getter
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:272:34 - deprecated_member_use
+warning - The value of the local variable 'progress' isn't used - lib\presentation\widgets\field_progress_dashboard.dart:333:19 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:386:43 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:483:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:565:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:566:50 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:572:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:573:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:579:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:580:52 - deprecated_member_use
+  error - The argument type 'Color' can't be assigned to the parameter type 'String'.  - lib\presentation\widgets\field_progress_dashboard.dart:599:38 - argument_type_not_assignable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:599:75 - deprecated_member_use
+  error - The argument type 'Color' can't be assigned to the parameter type 'String'.  - lib\presentation\widgets\field_progress_dashboard.dart:639:46 - argument_type_not_assignable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:639:83 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:796:22 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_progress_dashboard.dart:799:24 - deprecated_member_use
+  error - Undefined name 'context' - lib\presentation\widgets\field_progress_dashboard.dart:807:29 - undefined_identifier
+  error - Undefined name 'context' - lib\presentation\widgets\field_progress_dashboard.dart:815:29 - undefined_identifier
+  error - Undefined name 'context' - lib\presentation\widgets\field_progress_dashboard.dart:831:27 - undefined_identifier
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:64:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:167:44 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:168:44 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:175:49 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:201:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:214:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:349:41 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:387:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:438:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\field_timeline_widget.dart:571:35 - deprecated_member_use
+  error - The method '_parseColor' isn't defined for the type 'CompactFieldTimeline' - lib\presentation\widgets\field_timeline_widget.dart:585:28 - undefined_method
+  error - The method '_parseColor' isn't defined for the type 'CompactFieldTimeline' - lib\presentation\widgets\field_timeline_widget.dart:590:28 - undefined_method
+  error - The method '_parseColor' isn't defined for the type 'CompactFieldTimeline' - lib\presentation\widgets\field_timeline_widget.dart:619:28 - undefined_method
+  error - The method '_parseColor' isn't defined for the type 'CompactFieldTimeline' - lib\presentation\widgets\field_timeline_widget.dart:638:28 - undefined_method
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\growth_stage_timeline.dart:78:49 - deprecated_member_use
+warning - The value of the local variable 'stageColor' isn't used - lib\presentation\widgets\growth_stage_timeline.dart:145:11 - unused_local_variable
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\growth_stage_timeline.dart:168:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\growth_stage_timeline.dart:242:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\growth_stage_timeline.dart:245:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\growth_stage_timeline.dart:325:28 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\presentation\widgets\growth_stage_timeline.dart:327:47 - deprecated_member_use
+warning - Unused import: '../../../domain/entities/field_growth_stage_entity.dart' - lib\presentation\widgets\realtime_task_demo.dart:10:8 - unused_import
+warning - Unused import: '../../../domain/entities/crop_task_template_entity.dart' - lib\presentation\widgets\realtime_task_demo.dart:11:8 - unused_import
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:142:28 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:156:28 - undefined_enum_constant
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:387:65 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:388:65 - undefined_enum_constant
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:498:47 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:506:41 - undefined_getter
+  error - The getter 'displayName' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:527:39 - undefined_getter
+  error - The getter 'color' isn't defined for the type 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:532:45 - undefined_getter
+  error - There's no constant named 'pending' in 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:716:23 - undefined_enum_constant
+  error - There's no constant named 'overdue' in 'TaskStatus' - lib\presentation\widgets\realtime_task_demo.dart:722:23 - undefined_enum_constant
+  error - Undefined class 'HugeIconStroke' - lib\presentation\widgets\task_creation_dialog.dart:431:25 - undefined_class
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre - lib\presentation\widgets\task_creation_dialog.dart:592:11 - deprecated_member_use
+   info - Invalid use of a private type in a public API - lib\screens\login_screen.dart:15:3 - library_private_types_in_public_api
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:148:38 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\screens\login_screen.dart:351:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\login_screen.dart:355:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\login_screen.dart:361:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\login_screen.dart:392:17 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\login_screen.dart:425:9 - avoid_print
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:472:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:473:36 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:521:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:551:63 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:558:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:560:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:561:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:566:67 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:646:63 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:653:56 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:655:62 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:656:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:661:67 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:770:44 - deprecated_member_use
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre - lib\screens\login_screen.dart:852:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:853:58 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:857:65 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:868:63 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:908:61 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:918:63 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:927:61 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:975:65 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:988:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1016:65 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1029:48 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1050:65 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1094:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1107:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1132:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1145:37 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1166:32 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\login_screen.dart:1187:37 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:7:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:15:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:18:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:26:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:33:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:38:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:39:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:51:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:58:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:59:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:61:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:66:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:88:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:94:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:96:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:98:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:123:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:126:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:132:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:187:5 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:193:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:204:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:215:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:224:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:233:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:244:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:246:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:250:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:259:9 - avoid_print
+   info - Don't invoke 'print' in production code - lib\services\supabase_service.dart:266:5 - avoid_print
+

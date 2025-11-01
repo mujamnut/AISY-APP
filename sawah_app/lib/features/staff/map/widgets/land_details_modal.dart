@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../models/sawah.dart';
 import '../../../../core/models/simplified_sawah_model.dart';
 
 class LandDetailsModal extends StatelessWidget {

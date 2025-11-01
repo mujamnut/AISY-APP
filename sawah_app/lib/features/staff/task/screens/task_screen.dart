@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../controller/task_controller.dart';
+import '../../../../data/repositories/task_repository_impl.dart' as domain_tasks;
+import '../widgets/add_log_bottom_sheet.dart';
 import '../widgets/task_card.dart';
 import '../widgets/summary_chip.dart';
 import '../models/task_item_data.dart';
@@ -77,18 +79,7 @@ class _StaffTasksScreenState extends State<StaffTasksScreen> {
                             ],
                           ),
                         )
-                      else
-                        ...List.generate(
-                          _filteredTasks.length,
-                          (index) => Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: TaskCard(
-                              data: _filteredTasks[index],
-                              supabaseStatus:
-                                  _taskController.tasks[index].status,
-                            ),
-                          ),
-                        ),
+                      else ..._buildTaskCards(),
                     ],
                   ),
                 ),
@@ -98,6 +89,59 @@ class _StaffTasksScreenState extends State<StaffTasksScreen> {
         ),
       ),
     );
+  }
+
+  List<Widget> _buildTaskCards() {
+    final List<Widget> items = [];
+    for (final task in _taskController.tasks) {
+      if (!_taskController.matchesFilter(task, _segmentIndex)) continue;
+      final data = _taskController.mapTask(task);
+      items.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: TaskCard(
+            data: data,
+            supabaseStatus: task.status,
+            onAction: data.status == TaskStatus.completed
+                ? null
+                : () async {
+                    final repo = domain_tasks.TaskRepositoryImpl();
+                    final result = await repo.updateTaskStatus(task.id, 'completed');
+                    result.fold(
+                      (failure) => ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Failed: ${failure.message}')),
+                      ),
+                      (_) async {
+                        await _loadTasks();
+                        if (!mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Task marked as completed')),
+                        );
+                      },
+                    );
+                  },
+            // Secondary action: add log
+            onAddLog: () async {
+              final res = await showModalBottomSheet<bool>(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.white,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                ),
+                builder: (context) => AddLogBottomSheet(landId: task.landId),
+              );
+              if (res == true && mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Log berjaya ditambah')),
+                );
+              }
+            },
+          ),
+        ),
+      );
+    }
+    return items;
   }
 
   Widget _buildHeader() {

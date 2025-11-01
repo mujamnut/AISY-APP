@@ -213,9 +213,17 @@ class TaskRepositoryImpl implements TaskRepository {
   @override
   Future<Either<Failure, TaskEntity>> updateTaskStatus(String taskId, String status) async {
     try {
+      final updateMap = <String, dynamic>{
+        'status': status,
+        // set done_at when completed, otherwise null
+        'done_at': status.toLowerCase() == 'completed'
+            ? DateTime.now().toIso8601String()
+            : null,
+      };
+
       final response = await SupabaseDatasource.client
           .from('tasks')
-          .update({'status': status})
+          .update(updateMap)
           .eq('id', taskId)
           .select()
           .single();

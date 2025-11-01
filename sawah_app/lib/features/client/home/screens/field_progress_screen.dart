@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../../../../core/models/simplified_sawah_model.dart';
-import '../../../admin/operations/data/tasks_repository.dart';
+import '../../../../data/repositories/tasks_repository.dart';
 
 class FieldProgressScreen extends StatelessWidget {
   final SimplifiedSawah sawah;
@@ -108,18 +108,18 @@ class FieldProgressScreen extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
               const SizedBox(height: 8),
-              Text(
-                nextTask?.title ?? '-',
-                style: const TextStyle(
+                Text(
+                  nextTask.title,
+                  style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
                 ),
               ),
-              Text(
-                nextTask != null && !nextTask.completed
-                    ? 'Expected on ${nextTask.dateLabel}'
-                    : '-',
-                style: const TextStyle(color: Colors.green, fontSize: 15),
+                Text(
+                  !nextTask.completed
+                      ? 'Expected on ${nextTask.dateLabel}'
+                      : '-',
+                  style: const TextStyle(color: Colors.green, fontSize: 15),
               ),
             ],
           ),

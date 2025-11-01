@@ -28,6 +28,7 @@ class SimplifiedSawah {
   final String? lifecycleStatus;
   final DateTime? lastPhaseUpdate;
   final DateTime? estimatedHarvestDate;
+  final DateTime? forecastCompletionDate;
 
   // Additional information
   final String? cropType;
@@ -54,6 +55,7 @@ class SimplifiedSawah {
     this.lifecycleStatus,
     this.lastPhaseUpdate,
     this.estimatedHarvestDate,
+    this.forecastCompletionDate,
     this.cropType,
     this.assignedStaffId,
     this.assignedStaffName,
@@ -81,6 +83,7 @@ class SimplifiedSawah {
       lifecycleStatus: map['lifecycle_status'] as String?,
       lastPhaseUpdate: _parseDateTime(map['last_phase_update']),
       estimatedHarvestDate: _parseDate(map['estimated_harvest_date']),
+      forecastCompletionDate: _parseDate(map['forecast_completion_date']),
       cropType: map['crop_type'] as String?,
       assignedStaffId: map['assigned_staff_id'] as String?,
       assignedStaffName: map['assigned_staff_name'] as String?,
@@ -109,6 +112,7 @@ class SimplifiedSawah {
       'lifecycle_status': lifecycleStatus,
       'last_phase_update': lastPhaseUpdate?.toIso8601String(),
       'estimated_harvest_date': estimatedHarvestDate?.toIso8601String(),
+      'forecast_completion_date': forecastCompletionDate?.toIso8601String(),
       'crop_type': cropType,
       'assigned_staff_id': assignedStaffId,
       'assigned_staff_name': assignedStaffName,
@@ -136,6 +140,7 @@ class SimplifiedSawah {
     String? lifecycleStatus,
     DateTime? lastPhaseUpdate,
     DateTime? estimatedHarvestDate,
+    DateTime? forecastCompletionDate,
     String? cropType,
     String? assignedStaffId,
     String? assignedStaffName,
@@ -160,6 +165,7 @@ class SimplifiedSawah {
       lifecycleStatus: lifecycleStatus ?? this.lifecycleStatus,
       lastPhaseUpdate: lastPhaseUpdate ?? this.lastPhaseUpdate,
       estimatedHarvestDate: estimatedHarvestDate ?? this.estimatedHarvestDate,
+      forecastCompletionDate: forecastCompletionDate ?? this.forecastCompletionDate,
       cropType: cropType ?? this.cropType,
       assignedStaffId: assignedStaffId ?? this.assignedStaffId,
       assignedStaffName: assignedStaffName ?? this.assignedStaffName,

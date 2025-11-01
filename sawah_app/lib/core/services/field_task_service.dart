@@ -1,13 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../domain/entities/crop_task_template_entity.dart';
-import '../../domain/entities/enhanced_field_task_entity.dart';
+import '../../domain/entities/enhanced_field_task_entity.dart' as tasks;
 import '../../domain/entities/field_growth_stage_entity.dart';
 import '../../domain/entities/land_entity.dart';
 import '../../domain/failures/failure.dart';
 import '../../domain/repositories/crop_task_template_repository.dart';
+import '../../data/models/land_model.dart';
 import '../utils/logger.dart';
-import 'dart:developer' as developer;
 
 /// Service untuk mengautomasikan pengurusan task sawah
 class FieldTaskService {
@@ -20,13 +20,13 @@ class FieldTaskService {
   );
 
   /// Generate tasks automatically for a field based on crop type
-  Future<Either<Failure, List<EnhancedFieldTaskEntity>>> generateTasksForField(
+  Future<Either<Failure, List<tasks.EnhancedFieldTaskEntity>>> generateTasksForField(
     String landId,
     String cropType,
     String? createdBy,
   ) async {
     try {
-      _logger.info('Generating tasks for field $landId with crop type: $cropType');
+      Logger.info('Generating tasks for field $landId with crop type: $cropType');
 
       // Get templates for this crop type
       final templatesResult = await _templateRepository.getTemplatesByCropType(cropType);
@@ -36,15 +36,13 @@ class FieldTaskService {
       }
 
       final templates = templatesResult.fold((l) => throw Exception(), (r) => r);
-      final generatedTasks = <EnhancedFieldTaskEntity>[];
+      final generatedTasks = <tasks.EnhancedFieldTaskEntity>[];
 
       // Get field info to determine planting date and staff assignment
-      final fieldResult = await _getFieldInfo(landId);
-      if (fieldResult.isLeft()) {
-        return Left(fieldResult.fold((l) => l, (r) => throw Exception()));
+      final field = await _getFieldInfo(landId);
+      if (field == null) {
+        return Left(ServerFailure('Gagal mendapatkan maklumat sawah'));
       }
-
-      final field = fieldResult.fold((l) => throw Exception(), (r) => r);
       final plantingDate = DateTime.now(); // Assume planting starts today
       final assignedStaffId = field.assignedStaffName; // Get from field assignment
 
@@ -72,11 +70,11 @@ class FieldTaskService {
       // Save tasks to database
       final savedTasks = await _saveTasks(tasksWithDependencies);
 
-      _logger.info('Successfully generated ${savedTasks.length} tasks for field $landId');
+      Logger.info('Successfully generated ${savedTasks.length} tasks for field $landId');
       return Right(savedTasks);
 
     } catch (e) {
-      _logger.error('Error generating tasks for field $landId: $e');
+      Logger.error('Error generating tasks for field $landId: $e');
       return Left(ServerFailure('Gagal menjana task: $e'));
     }
   }
@@ -86,7 +84,7 @@ class FieldTaskService {
     String landId,
   ) async {
     try {
-      _logger.info('Updating growth stage for field $landId');
+      Logger.info('Updating growth stage for field $landId');
 
       // Calculate field progress based on tasks
       final progressResult = await calculateFieldProgress(landId);
@@ -95,14 +93,13 @@ class FieldTaskService {
       }
 
       final progressPercentage = progressResult.fold((l) => throw Exception(), (r) => r);
+      final progressInt = progressPercentage.round();
 
       // Get current field info
-      final fieldResult = await _getFieldInfo(landId);
-      if (fieldResult.isLeft()) {
-        return Left(fieldResult.fold((l) => l, (r) => throw Exception()));
+      final field = await _getFieldInfo(landId);
+      if (field == null) {
+        return Left(ServerFailure('Gagal mendapatkan maklumat sawah'));
       }
-
-      final field = fieldResult.fold((l) => throw Exception(), (r) => r);
 
       // Determine new growth stage based on progress and crop type
       final newStage = _determineGrowthStage(field.cropType ?? 'unknown', progressPercentage);
@@ -114,16 +111,15 @@ class FieldTaskService {
       final updatedStage = await _updateGrowthStageRecord(
         landId,
         field.cropType ?? 'unknown',
-        newStage,
-        progressPercentage,
+        newStage, progressInt,
         estimatedHarvestDate,
       );
 
-      _logger.info('Updated growth stage to $newStage for field $landId');
+      Logger.info('Updated growth stage to $newStage for field $landId');
       return Right(updatedStage);
 
     } catch (e) {
-      _logger.error('Error updating growth stage for field $landId: $e');
+      Logger.error('Error updating growth stage for field $landId: $e');
       return Left(ServerFailure('Gagal mengemas kini pertumbuhan sawah: $e'));
     }
   }
@@ -131,7 +127,7 @@ class FieldTaskService {
   /// Auto-assign tasks to responsible staff
   Future<Either<Failure, void>> assignTaskToStaff(String taskId, String staffId) async {
     try {
-      _logger.info('Assigning task $taskId to staff $staffId');
+      Logger.info('Assigning task $taskId to staff $staffId');
 
       await _supabaseClient
           .from('tasks')
@@ -141,19 +137,19 @@ class FieldTaskService {
           })
           .eq('id', taskId);
 
-      _logger.info('Successfully assigned task $taskId to staff $staffId');
+      Logger.info('Successfully assigned task $taskId to staff $staffId');
       return const Right(null);
 
     } catch (e) {
-      _logger.error('Error assigning task $taskId to staff $staffId: $e');
+      Logger.error('Error assigning task $taskId to staff $staffId: $e');
       return Left(ServerFailure('Gagal menetapkan task: $e'));
     }
   }
 
   /// Check for overdue tasks and send notifications
-  Future<Either<Failure, List<EnhancedFieldTaskEntity>>> checkOverdueTasks() async {
+  Future<Either<Failure, List<tasks.EnhancedFieldTaskEntity>>> checkOverdueTasks() async {
     try {
-      _logger.info('Checking for overdue tasks');
+      Logger.info('Checking for overdue tasks');
 
       final response = await _supabaseClient
           .from('tasks')
@@ -168,7 +164,7 @@ class FieldTaskService {
           .where((task) => task.isOverdue)
           .toList();
 
-      _logger.info('Found ${overdueTasks.length} overdue tasks');
+      Logger.info('Found ${overdueTasks.length} overdue tasks');
 
       // TODO: Send notifications to relevant staff
       await _sendOverdueTaskNotifications(overdueTasks);
@@ -176,7 +172,7 @@ class FieldTaskService {
       return Right(overdueTasks);
 
     } catch (e) {
-      _logger.error('Error checking overdue tasks: $e');
+      Logger.error('Error checking overdue tasks: $e');
       return Left(ServerFailure('Gagal menyemak task lewat: $e'));
     }
   }
@@ -194,17 +190,17 @@ class FieldTaskService {
       return Right(progress);
 
     } catch (e) {
-      _logger.error('Error calculating field progress for $landId: $e');
+      Logger.error('Error calculating field progress for $landId: $e');
       return Left(ServerFailure('Gagal mengira progress sawah: $e'));
     }
   }
 
   /// Trigger dependent tasks when a task is completed
-  Future<Either<Failure, List<EnhancedFieldTaskEntity>>> triggerDependentTasks(
+  Future<Either<Failure, List<tasks.EnhancedFieldTaskEntity>>> triggerDependentTasks(
     String completedTaskId,
   ) async {
     try {
-      _logger.info('Triggering dependent tasks for completed task: $completedTaskId');
+      Logger.info('Triggering dependent tasks for completed task: $completedTaskId');
 
       // Find tasks that depend on this completed task
       final response = await _supabaseClient
@@ -217,22 +213,22 @@ class FieldTaskService {
           .map((data) => _mapToEnhancedTask(data))
           .toList();
 
-      // Update status of dependent tasks to pending
+      // Update status of dependent tasks to assigned
       for (final task in dependentTasks) {
         await _supabaseClient
             .from('tasks')
             .update({
-              'status': 'pending',
+              'status': 'assigned',
               'updated_at': DateTime.now().toIso8601String(),
             })
             .eq('id', task.id);
       }
 
-      _logger.info('Triggered ${dependentTasks.length} dependent tasks');
+      Logger.info('Triggered ${dependentTasks.length} dependent tasks');
       return Right(dependentTasks);
 
     } catch (e) {
-      _logger.error('Error triggering dependent tasks: $e');
+      Logger.error('Error triggering dependent tasks: $e');
       return Left(ServerFailure('Gagal mencetuskan task bergantung: $e'));
     }
   }
@@ -247,14 +243,14 @@ class FieldTaskService {
           .eq('id', landId)
           .single();
 
-      return LandEntity.fromMap(response);
+      return LandModel.fromMap(response).toEntity();
     } catch (e) {
-      _logger.error('Error getting field info for $landId: $e');
+      Logger.error('Error getting field info for $landId: $e');
       return null;
     }
   }
 
-  EnhancedFieldTaskEntity? _createTaskFromTemplate(
+  tasks.EnhancedFieldTaskEntity? _createTaskFromTemplate(
     CropTaskTemplateEntity template,
     String landId,
     DateTime plantingDate,
@@ -265,15 +261,13 @@ class FieldTaskService {
       final dueDate = template.calculateDueDate(plantingDate);
       final now = DateTime.now();
 
-      return EnhancedFieldTaskEntity(
+      return tasks.EnhancedFieldTaskEntity(
         id: '', // Will be generated by database
         landId: landId,
         templateId: template.id,
         taskName: template.taskName,
         taskDescription: template.taskDescription,
-        status: dueDate != null && dueDate.isBefore(now)
-            ? TaskStatus.overdue
-            : TaskStatus.pending,
+        status: tasks.TaskStatus.assigned,
         assignedTo: assignedStaffId,
         createdDate: now,
         dueDate: dueDate,
@@ -283,28 +277,28 @@ class FieldTaskService {
         autoGenerated: true,
       );
     } catch (e) {
-      _logger.error('Error creating task from template: $e');
+      Logger.error('Error creating task from template: $e');
       return null;
     }
   }
 
-  List<EnhancedFieldTaskEntity> _setupTaskDependencies(
-    List<EnhancedFieldTaskEntity> tasks,
+  List<tasks.EnhancedFieldTaskEntity> _setupTaskDependencies(
+    List<tasks.EnhancedFieldTaskEntity> taskList,
   ) {
     // Set up simple sequential dependencies
     // Each task depends on the previous one in sequence
-    for (int i = 1; i < tasks.length; i++) {
-      tasks[i] = tasks[i].copyWith(dependsOn: tasks[i - 1].id);
+    for (int i = 1; i < taskList.length; i++) {
+      taskList[i] = taskList[i - 1].copyWith(dependsOn: taskList[i - 1].id);
     }
-    return tasks;
+    return taskList;
   }
 
-  Future<List<EnhancedFieldTaskEntity>> _saveTasks(
-    List<EnhancedFieldTaskEntity> tasks,
+  Future<List<tasks.EnhancedFieldTaskEntity>> _saveTasks(
+    List<tasks.EnhancedFieldTaskEntity> taskList,
   ) async {
-    final savedTasks = <EnhancedFieldTaskEntity>[];
+    final savedTasks = <tasks.EnhancedFieldTaskEntity>[];
 
-    for (final task in tasks) {
+    for (final task in taskList) {
       try {
         final taskMap = _enhancedTaskToMap(task);
         taskMap.remove('id'); // Let database generate ID
@@ -318,7 +312,7 @@ class FieldTaskService {
         final savedTask = _mapToEnhancedTask(response);
         savedTasks.add(savedTask);
       } catch (e) {
-        _logger.error('Error saving task ${task.taskName}: $e');
+        Logger.error('Error saving task ${task.taskName}: $e');
       }
     }
 
@@ -332,7 +326,7 @@ class FieldTaskService {
 
         savedTasks[i] = savedTasks[i].copyWith(dependsOn: savedTasks[i - 1].id);
       } catch (e) {
-        _logger.error('Error updating dependency for task ${savedTasks[i].id}: $e');
+        Logger.error('Error updating dependency for task ${savedTasks[i].id}: $e');
       }
     }
 
@@ -412,7 +406,7 @@ class FieldTaskService {
   }
 
   Future<void> _sendOverdueTaskNotifications(
-    List<EnhancedFieldTaskEntity> overdueTasks,
+    List<tasks.EnhancedFieldTaskEntity> overdueTasks,
   ) async {
     // TODO: Implement notification system
     // This could include:
@@ -420,18 +414,18 @@ class FieldTaskService {
     // - Email notifications to staff
     // - In-app notifications
     for (final task in overdueTasks) {
-      _logger.info('Overdue task: ${task.taskName} for field ${task.landId}');
+      Logger.info('Overdue task: ${task.taskName} for field ${task.landId}');
     }
   }
 
-  EnhancedFieldTaskEntity _mapToEnhancedTask(Map<String, dynamic> data) {
-    return EnhancedFieldTaskEntity(
+  tasks.EnhancedFieldTaskEntity _mapToEnhancedTask(Map<String, dynamic> data) {
+    return tasks.EnhancedFieldTaskEntity(
       id: data['id'],
       landId: data['land_id'],
       templateId: data['template_id'],
       taskName: data['task_name'],
       taskDescription: data['task_description'],
-      status: TaskStatus.fromString(data['status']),
+      status: _taskStatusFromDb(data['status'] as String?),
       assignedTo: data['assigned_to'],
       createdDate: DateTime.parse(data['created_date']),
       dueDate: data['due_date'] != null ? DateTime.parse(data['due_date']) : null,
@@ -459,13 +453,13 @@ class FieldTaskService {
     );
   }
 
-  Map<String, dynamic> _enhancedTaskToMap(EnhancedFieldTaskEntity task) {
+  Map<String, dynamic> _enhancedTaskToMap(tasks.EnhancedFieldTaskEntity task) {
     return {
       'land_id': task.landId,
       'template_id': task.templateId,
       'task_name': task.taskName,
       'task_description': task.taskDescription,
-      'status': task.status.toJson(),
+      'status': _taskStatusToDb(task.status),
       'assigned_to': task.assignedTo,
       'created_date': task.createdDate.toIso8601String(),
       'due_date': task.dueDate?.toIso8601String(),
@@ -490,17 +484,71 @@ class FieldTaskService {
       'next_due_date': task.nextDueDate?.toIso8601String(),
     };
   }
+
+  // Local mapping helpers to avoid cross-module enum static usage issues
+  tasks.TaskStatus _taskStatusFromDb(String? value) {
+    switch ((value ?? '').toLowerCase()) {
+      case 'draft':
+      case 'draf':
+        return tasks.TaskStatus.draft;
+      case 'assigned':
+      case 'ditugaskan':
+        return tasks.TaskStatus.assigned;
+      case 'in_progress':
+      case 'inprogress':
+        return tasks.TaskStatus.inProgress;
+      case 'review':
+      case 'semakan':
+        return tasks.TaskStatus.review;
+      case 'completed':
+      case 'selesai':
+        return tasks.TaskStatus.completed;
+      case 'rejected':
+      case 'ditolak':
+        return tasks.TaskStatus.rejected;
+      case 'cancelled':
+      case 'dibatalkan':
+        return tasks.TaskStatus.cancelled;
+      case 'on_hold':
+      case 'onhold':
+      case 'ditangguhkan':
+        return tasks.TaskStatus.onHold;
+      default:
+        return tasks.TaskStatus.draft;
+    }
+  }
+
+  String _taskStatusToDb(tasks.TaskStatus status) {
+    switch (status) {
+      case tasks.TaskStatus.draft:
+        return 'draft';
+      case tasks.TaskStatus.assigned:
+        return 'assigned';
+      case tasks.TaskStatus.inProgress:
+        return 'in_progress';
+      case tasks.TaskStatus.review:
+        return 'review';
+      case tasks.TaskStatus.completed:
+        return 'completed';
+      case tasks.TaskStatus.rejected:
+        return 'rejected';
+      case tasks.TaskStatus.cancelled:
+        return 'cancelled';
+        case tasks.TaskStatus.onHold:
+          return 'on_hold';
+      }
+  }
 }
 
-// Extension method for copying EnhancedFieldTaskEntity
-extension EnhancedFieldTaskEntityCopy on EnhancedFieldTaskEntity {
-  EnhancedFieldTaskEntity copyWith({
+// Extension method for copying tasks.EnhancedFieldTaskEntity
+extension EnhancedFieldTaskEntityCopy on tasks.EnhancedFieldTaskEntity {
+  tasks.EnhancedFieldTaskEntity copyWith({
     String? id,
     String? landId,
     String? templateId,
     String? taskName,
     String? taskDescription,
-    TaskStatus? status,
+    tasks.TaskStatus? status,
     String? assignedTo,
     DateTime? createdDate,
     DateTime? dueDate,
@@ -524,7 +572,7 @@ extension EnhancedFieldTaskEntityCopy on EnhancedFieldTaskEntity {
     int? recurringInterval,
     DateTime? nextDueDate,
   }) {
-    return EnhancedFieldTaskEntity(
+    return tasks.EnhancedFieldTaskEntity(
       id: id ?? this.id,
       landId: landId ?? this.landId,
       templateId: templateId ?? this.templateId,
@@ -556,3 +604,10 @@ extension EnhancedFieldTaskEntityCopy on EnhancedFieldTaskEntity {
     );
   }
 }
+
+
+
+
+
+
+

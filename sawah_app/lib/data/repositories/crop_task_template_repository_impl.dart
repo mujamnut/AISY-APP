@@ -64,21 +64,23 @@ class CropTaskTemplateRepositoryImpl implements CropTaskTemplateRepository {
     String? season,
   ) async {
     try {
-      var query = _supabaseClient
+      final response = await _supabaseClient
           .from('crop_task_templates')
           .select()
           .eq('crop_type', cropType.toLowerCase())
           .eq('is_active', true)
           .order('sequence_order', ascending: true);
 
-      // Add season filter if provided
-      if (season != null && season.isNotEmpty) {
-        query = query.filter('season', 'in', [season, 'semua']);
-      }
+      final list = (response as List);
+      final seasonLower = season?.toLowerCase();
+      final filtered = (seasonLower != null && seasonLower.isNotEmpty)
+          ? list.where((e) {
+              final s = (e['season'] ?? '').toString().toLowerCase();
+              return s == seasonLower || s == 'semua';
+            }).toList()
+          : list;
 
-      final response = await query;
-
-      final templates = (response as List)
+      final templates = filtered
           .map((data) => CropTaskTemplateModel.fromMap(data).toEntity())
           .toList();
 

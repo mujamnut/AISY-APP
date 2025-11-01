@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../../services/supabase_service.dart';
 import '../../../../screens/login_screen.dart';
-import '../../../../models/sawah.dart';
 import '../../../../core/models/simplified_sawah_model.dart';
-import '../../../admin/operations/data/tasks_repository.dart';
+import '../../../../data/repositories/tasks_repository.dart';
 import '../../../../data/repositories/simplified_sawah_repository.dart';
 import '../../task/screens/task_screen.dart';
 import '../../notifications/screens/notifications_screen.dart';
@@ -220,8 +219,8 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
                             : _tasks
                                   .where(
                                     (t) =>
-                                        (t.status ?? '').toLowerCase() ==
-                                        'completed',
+                                          t.status.toLowerCase() ==
+                                          'completed',
                                   )
                                   .length
                                   .toString(),
@@ -233,7 +232,7 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
                 _NextTaskCard(
                   title: _isLoading || _tasks.isEmpty
                       ? 'No upcoming tasks'
-                      : (_tasks.first.title ?? 'Untitled Task'),
+                        : _tasks.first.title,
                 ),
               ],
             ),
@@ -272,7 +271,7 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
                   else
                     ...(_tasks.take(3).map((task) {
                       final land = _lands.firstWhere(
-                        (land) => land.id == (task.landId ?? ''),
+                          (land) => land.id == task.landId,
                         orElse: () => SimplifiedSawah(
                           id: 'unknown',
                           name: 'Unknown Land',
@@ -287,9 +286,9 @@ class _StaffHomeContentState extends State<StaffHomeContent> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: _TaskItem(
                           indexLabel: 'Task ${_tasks.indexOf(task) + 1}',
-                          title: task.title ?? 'Untitled Task',
+                            title: task.title,
                           subtitle: land.name,
-                          color: _getTaskColor(task.status ?? 'pending'),
+                            color: _getTaskColor(task.status),
                         ),
                       );
                     })),

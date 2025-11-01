@@ -48,7 +48,7 @@ class NotificationModel extends NotificationEntity {
   /// Convert model to database map
   Map<String, dynamic> toMap() {
     return {
-      'notification_id': id,
+      'id': id,
       'sender_id': senderId,
       'receiver_id': receiverId,
       'title': title,

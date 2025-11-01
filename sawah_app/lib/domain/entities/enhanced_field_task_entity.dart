@@ -129,7 +129,7 @@ enum TaskStatus {
   completed('Selesai', '#10B981'),   // Admin approves completion
   rejected('Ditolak', '#EF4444'),    // Admin rejects completion
   cancelled('Dibatalkan', '#6B7280'), // Task cancelled
-  onHold('Ditangguhkan', '#EC4899'), // Task paused
+  onHold('Ditangguhkan', '#EC4899'); // Task paused
 
   const TaskStatus(this.displayName, this.color);
 
@@ -459,7 +459,7 @@ extension EnhancedFieldTaskEntityExtension on EnhancedFieldTaskEntity {
   /// Check if task needs immediate attention
   bool get needsImmediateAttention {
     return isOverdue ||
-           (isHighPriority && status == TaskStatus.pending) ||
+           (isHighPriority && (status == TaskStatus.assigned || status == TaskStatus.inProgress)) ||
            (dueDate != null && DateTime.now().difference(dueDate!).inDays <= 2);
   }
 
@@ -489,20 +489,7 @@ extension EnhancedFieldTaskEntityExtension on EnhancedFieldTaskEntity {
     }
   }
 
-  /// Get task completion percentage (for multi-day tasks)
-  double get completionPercentage {
-    if (status == TaskStatus.completed) return 100.0;
-    if (status == TaskStatus.pending) return 0.0;
-    if (status == TaskStatus.inProgress) {
-      if (startedAt == null) return 0.0;
-
-      final total = estimatedDuration * 3600; // Convert hours to seconds
-      final elapsed = DateTime.now().difference(startedAt!).inSeconds;
-
-      return (elapsed / total * 100).clamp(0.0, 100.0);
-    }
-    return 0.0;
-  }
+  // Removed duplicate completionPercentage that referenced non-existent 'pending' status.
 
   /// Check if task has photo evidence
   bool get hasPhotoEvidence => photoEvidence.isNotEmpty;
@@ -565,3 +552,4 @@ extension EnhancedFieldTaskEntityExtension on EnhancedFieldTaskEntity {
     return '${(days / 7).floor()} minggu lagi';
   }
 }
+

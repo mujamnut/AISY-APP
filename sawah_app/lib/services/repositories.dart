@@ -254,7 +254,7 @@ class NotificationRepository extends BaseRepository {
     await client
         .from('notifications')
         .update({'is_read': true})
-        .eq('notification_id', notificationId);
+        .eq('id', notificationId);
   }
 }
 

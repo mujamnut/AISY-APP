@@ -6,7 +6,7 @@ import 'core/config/env_config.dart';
 import 'core/theme/app_theme.dart';
 import 'features/client/home/screens/client_home_screen.dart';
 import 'features/staff/home/screens/staff_home_screen.dart';
-import 'presentation/admin/admin_main_screen.dart';
+import 'features/admin/admin_main_screen.dart';
 
 const bool forceLogoutOnStart = true; // elak auto-login selepas restart
 

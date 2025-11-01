@@ -204,21 +204,25 @@ class MapTaskLocation {
     }
   }
 
-  /// Get icon for map display
+  /// Get icon for map display (based on domain TaskStatus)
   String get mapIcon {
     switch (task.status) {
       case TaskStatus.completed:
         return 'completed_task';
       case TaskStatus.inProgress:
         return 'in_progress_task';
-      case TaskStatus.pending:
-        return 'pending_task';
-      case TaskStatus.overdue:
-        return 'overdue_task';
+      case TaskStatus.assigned:
+        return 'assigned_task';
+      case TaskStatus.review:
+        return 'review_task';
+      case TaskStatus.rejected:
+        return 'rejected_task';
       case TaskStatus.cancelled:
         return 'cancelled_task';
       case TaskStatus.onHold:
         return 'on_hold_task';
+      case TaskStatus.draft:
+        return 'draft_task';
     }
   }
 
@@ -247,7 +251,7 @@ class MapCenter {
   /// Create center from list of points
   factory MapCenter.fromPoints(List<MapPoint> points, {double zoom = 15.0}) {
     if (points.isEmpty) {
-      return const MapCenter(latitude: 3.1390, longitude: 101.6869, zoom: zoom); // KL center
+      return MapCenter(latitude: 3.1390, longitude: 101.6869, zoom: zoom); // KL center
     }
 
     final double avgLat = points.map((p) => p.latitude).reduce((a, b) => a + b) / points.length;
@@ -379,7 +383,7 @@ class MapTaskStyle {
     this.opacity = 1.0,
   });
 
-  /// Get style based on task status
+  /// Get style based on domain TaskStatus
   factory MapTaskStyle.fromTaskStatus(TaskStatus status) {
     switch (status) {
       case TaskStatus.completed:
@@ -394,17 +398,23 @@ class MapTaskStyle {
           iconColor: '#3B82F6',
           iconSize: 24.0,
         );
-      case TaskStatus.pending:
+      case TaskStatus.assigned:
         return const MapTaskStyle(
           iconUrl: 'schedule',
           iconColor: '#F59E0B',
           iconSize: 20.0,
         );
-      case TaskStatus.overdue:
+      case TaskStatus.review:
         return const MapTaskStyle(
-          iconUrl: 'warning',
+          iconUrl: 'rate_review',
+          iconColor: '#8B5CF6',
+          iconSize: 20.0,
+        );
+      case TaskStatus.rejected:
+        return const MapTaskStyle(
+          iconUrl: 'report',
           iconColor: '#EF4444',
-          iconSize: 24.0,
+          iconSize: 20.0,
         );
       case TaskStatus.cancelled:
         return const MapTaskStyle(
@@ -418,8 +428,13 @@ class MapTaskStyle {
           iconColor: '#8B5CF6',
           iconSize: 20.0,
         );
+      case TaskStatus.draft:
+        return const MapTaskStyle(
+          iconUrl: 'edit',
+          iconColor: '#9CA3AF',
+          iconSize: 20.0,
+        );
     }
-  }
   }
 }
 
@@ -499,15 +514,15 @@ class MapCluster {
     return 35.0;
   }
 
-  /// Get cluster color based on task status distribution
+  /// Get cluster color based on task distribution and overdue state
   String get clusterColor {
-    if (tasks.any((t) => t.task.status == TaskStatus.overdue)) {
+    if (tasks.any((t) => t.task.isOverdue)) {
       return '#EF4444'; // Red for overdue tasks
     }
-    if (tasks.any((t) => t.task.status == TaskStatus.inProgress)) {
-      return '#3B82F6'; // Blue for active tasks
+    if (tasks.any((t) => t.task.status == TaskStatus.inProgress || t.task.status == TaskStatus.assigned)) {
+      return '#3B82F6'; // Blue for active/assigned tasks
     }
-    return '#00BF6D'; // Green for completed/pending tasks
+    return '#00BF6D'; // Green for completed/others
   }
 }
 

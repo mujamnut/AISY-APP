@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
-import '../../../models/sawah.dart';
 import '../../../core/models/simplified_sawah_model.dart';
 import '../../../data/repositories/simplified_sawah_repository.dart';
 

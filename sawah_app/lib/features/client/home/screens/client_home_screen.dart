@@ -9,7 +9,7 @@ import '../../shop/screens/shop_screen.dart';
 import '../../history/screens/history_screen.dart';
 import '../../profile/screens/profile_screen.dart';
 import 'field_progress_screen.dart';
-import '../../../admin/operations/data/tasks_repository.dart' as admin_tasks;
+import 'package:sawah_app/data/repositories/tasks_repository.dart' as admin_tasks;
 import 'notification_screen.dart';
 
 class ClientHomeScreen extends StatefulWidget {

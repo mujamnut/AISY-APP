@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../services/supabase_service.dart';
-import '../../../admin/operations/data/tasks_repository.dart';
+import '../../../../data/repositories/tasks_repository.dart';
 import '../../../../data/repositories/simplified_sawah_repository.dart';
-import '../../../../models/sawah.dart';
 import '../../../../core/models/simplified_sawah_model.dart';
 import '../models/task_item_data.dart';
 
@@ -101,6 +100,37 @@ class TaskController extends ChangeNotifier {
       return t.status == TaskStatus.completed;
     });
     return byStatus.toList();
+  }
+
+  // Map a TaskItem to TaskItemData (exposed for screens to build paired lists)
+  TaskItemData mapTask(TaskItem task) {
+    final land = _lands.firstWhere(
+      (land) => land.id == task.landId,
+      orElse: () => SimplifiedSawah(
+        id: 'unknown',
+        name: 'Unknown Land',
+        createdAt: DateTime.now(),
+        areaHectares: 0.0,
+        latitude: 0.0,
+        longitude: 0.0,
+      ),
+    );
+    return TaskItemData(
+      title: task.title,
+      plot: land.nama,
+      dueLabel: task.dueDate != null ? _formatDueDate(task.dueDate!) : 'No due date',
+      status: _getTaskStatus(task.status),
+      color: _getTaskColor(task.status),
+    );
+  }
+
+  // Check if a TaskItem matches filter segment
+  bool matchesFilter(TaskItem task, int segmentIndex) {
+    if (segmentIndex == 0) return true;
+    final st = _getTaskStatus(task.status);
+    if (segmentIndex == 1) return st == TaskStatus.pending;
+    if (segmentIndex == 2) return st == TaskStatus.inProgress;
+    return st == TaskStatus.completed;
   }
 
   String _formatDueDate(DateTime date) {

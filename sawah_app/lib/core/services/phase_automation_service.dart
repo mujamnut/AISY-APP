@@ -221,12 +221,7 @@ class PhaseAutomationService {
       // TODO: Update field in database with new phase
       // This would involve calling a fields repository to update the field
 
-      // Calculate new estimated harvest date if transitioning to final phase
-      DateTime? newHarvestDate = field.estimatedHarvestDate;
-      if (nextPhase == 'siap_dituai') {
-        // Set harvest date to ~120 days from start date for padi
-        newHarvestDate = field.startDate?.add(const Duration(days: 120));
-      }
+      // Calculate new estimated harvest date (handled when updating repository)
 
       // TODO: Update field with new phase and harvest date
       // fieldRepository.updateField(field.copyWith(

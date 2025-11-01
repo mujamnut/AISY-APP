@@ -72,23 +72,16 @@ class ReminderService {
       final pendingTasksResult = await _taskRepository.getTasksByStatus('pending');
       final inProgressTasksResult = await _taskRepository.getTasksByStatus('in_progress');
 
-      await pendingTasksResult.fold(
-        (failure) => print('Failed to get pending tasks: ${failure.message}'),
-        (pendingTasks) async {
-          await inProgressTasksResult.fold(
-            (failure) => print('Failed to get in-progress tasks: ${failure.message}'),
-            (inProgressTasks) async {
-              final allActiveTasks = [...pendingTasks, ...inProgressTasks];
+      final pendingTasks = pendingTasksResult.fold((_) => <TaskEntity>[], (r) => r);
+      final inProgressTasks = inProgressTasksResult.fold((_) => <TaskEntity>[], (r) => r);
 
-              for (final task in allActiveTasks) {
-                await _checkTaskReminders(task);
-              }
+      final allActiveTasks = <TaskEntity>[...pendingTasks, ...inProgressTasks];
 
-              print('Reminder check completed. Checked ${allActiveTasks.length} tasks.');
-            },
-          );
-        },
-      );
+      for (final task in allActiveTasks) {
+        await _checkTaskReminders(task);
+      }
+
+      print('Reminder check completed. Checked ${allActiveTasks.length} tasks.');
     } catch (e) {
       print('Error in reminder check: $e');
     }
@@ -249,34 +242,26 @@ class ReminderService {
       final pendingTasksResult = await _taskRepository.getTasksByStatus('pending');
       final inProgressTasksResult = await _taskRepository.getTasksByStatus('in_progress');
 
-      await pendingTasksResult.fold(
-        (failure) => print('Failed to get pending tasks: ${failure.message}'),
-        (pendingTasks) async {
-          await inProgressTasksResult.fold(
-            (failure) => print('Failed to get in-progress tasks: ${failure.message}'),
-            (inProgressTasks) {
-              final allActiveTasks = [...pendingTasks, ...inProgressTasks];
+      final pendingTasks = pendingTasksResult.fold((_) => <TaskEntity>[], (r) => r);
+      final inProgressTasks = inProgressTasksResult.fold((_) => <TaskEntity>[], (r) => r);
 
-              for (final task in allActiveTasks) {
-                if (task.dueDate != null) {
-                  final daysUntilDue = task.dueDate!.difference(DateTime.now()).inDays;
+      final allActiveTasks = <TaskEntity>[...pendingTasks, ...inProgressTasks];
 
-                  if (daysUntilDue >= 0 && daysUntilDue <= 7) {
-                    reminders.add(ReminderInfo(
-                      id: 'task_${task.id}',
-                      type: ReminderType.task,
-                      title: task.title,
-                      message: 'Akan jatuh tempo dalam $daysUntilDue hari',
-                      targetDate: task.dueDate!,
-                      priority: _getReminderPriority(daysUntilDue),
-                    ));
-                  }
-                }
-              }
-            },
-          );
-        },
-      );
+      for (final task in allActiveTasks) {
+        if (task.dueDate != null) {
+          final daysUntilDue = task.dueDate!.difference(DateTime.now()).inDays;
+          if (daysUntilDue >= 0 && daysUntilDue <= 7) {
+            reminders.add(ReminderInfo(
+              id: 'task_${task.id}',
+              type: ReminderType.task,
+              title: task.title,
+              message: 'Akan jatuh tempo dalam $daysUntilDue hari',
+              targetDate: task.dueDate!,
+              priority: _getReminderPriority(daysUntilDue),
+            ));
+          }
+        }
+      }
 
       // Sort by priority and date
       reminders.sort((a, b) {
@@ -429,3 +414,4 @@ enum ReminderPriority {
   medium,
   high,
 }
+

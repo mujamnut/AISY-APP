@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hugeicons/hugeicons.dart';
+// Use Material icons instead of HugeIcons to avoid missing symbol issues
 import '../theme/app_theme.dart';
 import '../../domain/entities/enhanced_field_task_entity.dart';
 import '../../domain/entities/field_growth_stage_entity.dart';
@@ -24,7 +24,7 @@ class NotificationService {
     _showSnackBar(
       '✅ Task "${task.taskName}" telah diselesaikan!',
       AppTheme.successColor,
-      icon: HugeIcons.strokeRoundedCheckmarkCircle02,
+      icon: Icons.check_circle_outline,
       duration: const Duration(seconds: 3),
     );
 
@@ -41,7 +41,7 @@ class NotificationService {
     _showSnackBar(
       '🚀 Task "${task.taskName}" telah dimulakan!',
       AppTheme.accentColor,
-      icon: HugeIcons.strokeRoundedPlay,
+      icon: Icons.play_arrow_rounded,
       duration: const Duration(seconds: 2),
     );
 
@@ -58,7 +58,7 @@ class NotificationService {
     _showSnackBar(
       '⚠️ Task "${task.taskName}" sudah lewat tarikh akhir!',
       AppTheme.errorColor,
-      icon: HugeIcons.strokeRoundedAlertCircle,
+      icon: Icons.warning_amber_rounded,
       duration: const Duration(seconds: 4),
       action: SnackBarAction(
         label: 'Lihat',
@@ -80,7 +80,7 @@ class NotificationService {
     _showSnackBar(
       '🌱 Sawah berada di tahap ${stage.stageDisplayName}',
       AppTheme.infoColor,
-      icon: HugeIcons.strokeRoundedPlant,
+      icon: Icons.yard_outlined,
       duration: const Duration(seconds: 3),
     );
 
@@ -97,7 +97,7 @@ class NotificationService {
     _showSnackBar(
       '🌾 Tuai semakin hampir! (${stage.harvestStatus})',
       AppTheme.warningColor,
-      icon: HugeIcons.strokeRoundedCalendar03,
+      icon: Icons.calendar_month,
       duration: const Duration(seconds: 4),
     );
 
@@ -114,7 +114,7 @@ class NotificationService {
     _showSnackBar(
       '📋 Task "${task.taskName}" telah ditetapkan kepada $staffName',
       AppTheme.infoColor,
-      icon: HugeIcons.strokeRoundedUserAdd01,
+      icon: Icons.person_add_alt,
       duration: const Duration(seconds: 3),
     );
 
@@ -131,7 +131,7 @@ class NotificationService {
     _showSnackBar(
       '🔗 Task "$dependentTaskName" kini tersedia',
       AppTheme.successColor,
-      icon: HugeIcons.strokeRoundedLink02,
+      icon: Icons.link_outlined,
       duration: const Duration(seconds: 3),
     );
 
@@ -147,7 +147,7 @@ class NotificationService {
     _showSnackBar(
       '✨ $taskCount task telah dijana untuk sawah $landName',
       AppTheme.successColor,
-      icon: HugeIcons.strokeRoundedMagicWand01,
+      icon: Icons.auto_awesome,
       duration: const Duration(seconds: 4),
     );
 
@@ -163,7 +163,7 @@ class NotificationService {
     _showSnackBar(
       '❌ $message',
       AppTheme.errorColor,
-      icon: HugeIcons.strokeRoundedAlertCircle,
+      icon: Icons.error_outline,
       duration: const Duration(seconds: 5),
     );
 
@@ -179,7 +179,7 @@ class NotificationService {
     _showSnackBar(
       '✅ $message',
       AppTheme.successColor,
-      icon: HugeIcons.strokeRoundedCheckmarkCircle02,
+      icon: Icons.check_circle_outline,
       duration: const Duration(seconds: 3),
     );
   }
@@ -189,7 +189,7 @@ class NotificationService {
     _showSnackBar(
       '⚠️ $message',
       AppTheme.warningColor,
-      icon: HugeIcons.strokeRoundedAlertCircle,
+      icon: Icons.error_outline,
       duration: const Duration(seconds: 4),
     );
   }
@@ -199,7 +199,7 @@ class NotificationService {
     _showSnackBar(
       'ℹ️ $message',
       AppTheme.infoColor,
-      icon: HugeIcons.strokeRoundedInformationCircle,
+      icon: Icons.info_outline,
       duration: const Duration(seconds: 3),
     );
   }
@@ -241,7 +241,7 @@ class NotificationService {
   void _showSnackBar(
     String message,
     Color backgroundColor, {
-    HugeIconStroke? icon,
+    IconData? icon,
     Duration? duration,
     SnackBarAction? action,
   }) {
@@ -257,11 +257,7 @@ class NotificationService {
       content: Row(
         children: [
           if (icon != null) ...[
-            HugeIcon(
-              icon: icon,
-              color: Colors.white,
-              size: 20,
-            ),
+            Icon(icon, color: Colors.white, size: 20),
             const SizedBox(width: 12),
           ],
           Expanded(
@@ -331,18 +327,18 @@ class NotificationService {
     }
   }
 
-  HugeIconStroke _getNotificationIcon(NotificationType type) {
+  IconData _getNotificationIcon(NotificationType type) {
     switch (type) {
       case NotificationType.success:
-        return HugeIcons.strokeRoundedCheckmarkCircle02;
+        return Icons.check_circle_outline;
       case NotificationType.error:
-        return HugeIcons.strokeRoundedAlertCircle;
+        return Icons.error_outline;
       case NotificationType.warning:
-        return HugeIcons.strokeRoundedAlertTriangle;
+        return Icons.warning_amber_rounded;
       case NotificationType.info:
-        return HugeIcons.strokeRoundedInformationCircle;
+        return Icons.info_outline;
       case NotificationType.task:
-        return HugeIcons.strokeRoundedClipboardTask;
+        return Icons.assignment_outlined;
     }
   }
 }
@@ -445,3 +441,5 @@ class AppNotification {
     );
   }
 }
+
+

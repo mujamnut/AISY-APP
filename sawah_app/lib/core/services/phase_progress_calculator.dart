@@ -141,8 +141,7 @@ class PhaseProgressCalculator {
           // Estimate total duration (default 120 days for padi)
           const totalDays = 120;
 
-          // Calculate elapsed days based on progress
-          final elapsedDays = (progress / 100) * totalDays;
+          // Progress-derived elapsed days not used directly; keep total days baseline
 
           // Calculate estimated harvest date
           final estimatedHarvestDate = startDate.add(Duration(days: totalDays.toInt()));

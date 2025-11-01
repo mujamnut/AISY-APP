@@ -37,6 +37,9 @@ class SupabaseDatasource {
             anonKey: EnvConfig.supabaseAnonKey,
             debug: true,
             storageOptions: const StorageClientOptions(retryAttempts: 3),
+            authOptions: const FlutterAuthClientOptions(
+              autoRefreshToken: true,
+            ),
           );
 
           _client = Supabase.instance.client;
@@ -156,16 +159,33 @@ class SupabaseDatasource {
       final String? email = user.email;
       if (email == null || email.isEmpty) return;
 
-      await client.from('users').upsert(
-        {
+      // Avoid overwriting existing roles; insert only if absent, else set role if empty
+      Map<String, dynamic>? existing;
+      try {
+        existing = await client
+            .from('users')
+            .select('id, role')
+            .or('id.eq.${user.id},user_id.eq.${user.id}')
+            .limit(1)
+            .maybeSingle();
+      } catch (_) {
+        existing = null;
+      }
+
+      if (existing == null) {
+        await client.from('users').insert({
           'id': user.id,
-          'email': email,
           'user_id': user.id,
+          'email': email,
           'name': user.userMetadata?['name'] ?? email.split('@')[0],
           'role': 'client',
-        },
-        onConflict: 'email',
-      );
+        });
+      } else {
+        final dynamic role = existing['role'];
+        if (role == null || (role is String && role.trim().isEmpty)) {
+          await client.from('users').update({'role': 'client'}).eq('id', existing['id']);
+        }
+      }
     } catch (e) {
       Logger.warning('ensureUserRow warning', e);
     }
